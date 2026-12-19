@@ -1,0 +1,6 @@
+.claude/
+.playwright-mcp/
+docs/pesquisa/
+correspondencia/
+node_modules/
+*_validacao.md

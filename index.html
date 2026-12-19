@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraturaBR — risco de fratura em 10 anos (Brasil)</title>
+<style>
+  :root { --fundo:#f6f5f1; --cartao:#fff; --texto:#1d2327; --suave:#5d6870; --linha:#d9d6cd; --destaque:#0b5c6b; --destaque2:#b4541a; --aviso:#fff4d6; --avisoBorda:#d9a400; --barra:#e7e4da; }
+  @media (prefers-color-scheme: dark) { :root { --fundo:#14181b; --cartao:#1d2327; --texto:#e8e6df; --suave:#a2abb1; --linha:#343c42; --destaque:#5cc4d6; --destaque2:#f0a068; --aviso:#3a3115; --avisoBorda:#b88d00; --barra:#2b3338; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+  header, main, footer { max-width:1080px; margin:0 auto; padding:16px 20px; }
+  h1 { font-size:1.6rem; margin:8px 0 2px; } h1 small { font-weight:400; color:var(--suave); font-size:1rem; }
+  h2 { font-size:1.05rem; margin:0 0 10px; color:var(--destaque); }
+  .aviso { background:var(--aviso); border-left:4px solid var(--avisoBorda); padding:10px 14px; border-radius:6px; font-size:.92rem; margin:10px 0; }
+  .grade { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:18px; align-items:start; }
+  @media (max-width:820px) { .grade { grid-template-columns:1fr; } }
+  .cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .campos { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px 14px; }
+  label { display:block; font-size:.86rem; color:var(--suave); }
+  label span.t { display:block; color:var(--texto); font-weight:600; font-size:.92rem; }
+  input, select { width:100%; padding:7px 8px; margin-top:3px; border:1px solid var(--linha); border-radius:6px; background:var(--fundo); color:var(--texto); font:inherit; }
+  input:focus, select:focus { outline:2px solid var(--destaque); outline-offset:1px; }
+  .res { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .num { font-size:2.3rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .maior .num { color:var(--destaque); } .quadril .num { color:var(--destaque2); }
+  .ic { color:var(--suave); font-size:.88rem; }
+  .barra { height:10px; background:var(--barra); border-radius:5px; position:relative; margin:10px 0 4px; }
+  .barra i { position:absolute; left:0; top:0; bottom:0; border-radius:5px; }
+  .maior .barra i { background:var(--destaque); } .quadril .barra i { background:var(--destaque2); }
+  .barra b { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--texto); }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; } td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--linha); } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .erro { color:#c0392b; font-weight:600; }
+  details { margin-top:8px; } summary { cursor:pointer; color:var(--destaque); font-weight:600; }
+  footer { color:var(--suave); font-size:.85rem; }
+  .pequeno { font-size:.86rem; color:var(--suave); }
+</style>
+</head>
+<body>
+<header>
+  <h1>FraturaBR <small>probabilidade de fratura em 10 anos — população brasileira</small></h1>
+  <div class="aviso"><strong>Ferramenta de pesquisa, ainda não validada em pacientes.</strong> Foi construída apenas com literatura publicada e calibrada à epidemiologia brasileira; nenhuma coorte brasileira com desfechos foi usada para confirmar as previsões individuais. Não é dispositivo médico registrado na ANVISA. Não substitui o julgamento clínico nem deve, sozinha, definir tratamento.</div>
+</header>
+<main>
+<div class="grade">
+  <section>
+    <div class="cartao">
+      <h2>Dados do paciente</h2>
+      <div class="campos">
+        <label><span class="t">Sexo</span><select id="sexo"><option value="M">Mulher</option><option value="H">Homem</option></select></label>
+        <label><span class="t">Idade (anos)</span><input id="idade" type="number" min="40" max="95" value="65"></label>
+        <label><span class="t">Peso (kg)</span><input id="peso" type="number" min="25" max="250" step="0.1" placeholder="não informado"></label>
+        <label><span class="t">Altura (cm)</span><input id="altura" type="number" min="100" max="220" step="0.5" placeholder="não informado"></label>
+      </div>
+      <p class="pequeno" id="imcTexto"></p>
+    </div>
+    <div class="cartao">
+      <h2>Fatores de risco clínicos</h2>
+      <p class="pequeno">"Não informado" faz o cálculo usar a média da população brasileira para aquele fator, em vez de supor ausência.</p>
+      <div class="campos">
+        <label><span class="t">Fratura prévia por fragilidade</span>na vida adulta<select id="fratura"><option value="">Não informado</option><option value="nao">Não</option><option value="1">Sim, 1 fratura</option><option value="2">Sim, 2 fraturas</option><option value="3">Sim, 3 fraturas</option><option value="4">Sim, 4 ou mais</option><option value="sim">Sim, número desconhecido</option></select></label>
+        <label><span class="t">Fratura nos últimos 2 anos?</span>sítio da fratura recente<select id="recente"><option value="">Não / não se aplica</option><option value="vertebral">Vertebral clínica</option><option value="quadril">Quadril</option><option value="umero">Úmero</option><option value="antebraco">Antebraço</option></select></label>
+        <label><span class="t">Pai ou mãe com fratura de quadril</span><select id="parental" class="tri"></select></label>
+        <label><span class="t">Tabagismo atual</span><select id="tabagismo" class="tri"></select></label>
+        <label><span class="t">Glicocorticoide oral</span>3 meses ou mais (prednisona)<select id="glicocorticoide"><option value="">Não informado</option><option value="nao">Não</option><option value="baixa">Sim, menos de 2,5 mg/dia</option><option value="media">Sim, 2,5 a 7,5 mg/dia</option><option value="alta">Sim, mais de 7,5 mg/dia</option></select></label>
+        <label><span class="t">Álcool</span>3 ou mais doses por dia<select id="alcool" class="tri"></select></label>
+        <label><span class="t">Artrite reumatoide</span>diagnóstico confirmado<select id="artriteReumatoide" class="tri"></select></label>
+        <label><span class="t">Diabetes tipo 2</span><select id="diabetes"><option value="">Não informado</option><option value="nao">Não</option><option value="sim">Sim, duração desconhecida</option><option value="menos5">Sim, há menos de 5 anos</option><option value="de5a10">Sim, há 5 a 10 anos</option><option value="mais10">Sim, há mais de 10 anos</option></select></label>
+        <label><span class="t">Quedas nos últimos 12 meses</span><select id="quedas"><option value="">Não informado</option><option value="0">Nenhuma</option><option value="1">1 queda</option><option value="2">2 quedas</option><option value="3">3 ou mais</option></select></label>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Densitometria (opcional)</h2>
+      <div class="campos">
+        <label><span class="t">T-score do colo femoral</span>referência NHANES III, mulher branca 20–29 a<input id="tColo" type="number" min="-6" max="4" step="0.1" placeholder="sem densitometria"></label>
+        <label><span class="t">T-score da coluna lombar</span>ajusta só fraturas não-quadril<input id="tColuna" type="number" min="-7" max="5" step="0.1" placeholder="opcional"></label>
+      </div>
+      <details><summary>Opções avançadas</summary>
+        <div class="campos" style="margin-top:8px">
+          <label><span class="t">Incidência de base (quadril)</span><select id="fonte"><option value="consenso">Consenso (média geométrica) — padrão</option><option value="bravos">BRAVOS 2010–12 (a mesma do FRAX 2023)</option><option value="sih">SIH/SUS 2022 (nacional, mais recente)</option></select></label>
+        </div>
+        <p class="pequeno">As duas fontes brasileiras divergem em 20% a 60%; o intervalo de incerteza do resultado incorpora essa divergência quando se usa o consenso.</p>
+      </details>
+    </div>
+  </section>
+  <section>
+    <div class="cartao" aria-live="polite">
+      <h2>Probabilidade em 10 anos</h2>
+      <p class="erro" id="erro" hidden></p>
+      <div class="res" id="res">
+        <div class="maior"><div>Fratura maior</div><div class="num" id="pMaior">–</div><div class="ic" id="icMaior"></div><div class="barra"><i id="bMaior"></i><b id="mMaior"></b></div><div class="pequeno" id="cMaior"></div></div>
+        <div class="quadril"><div>Fratura de quadril</div><div class="num" id="pQuadril">–</div><div class="ic" id="icQuadril"></div><div class="barra"><i id="bQuadril"></i><b id="mQuadril"></b></div><div class="pequeno" id="cQuadril"></div></div>
+      </div>
+      <p class="pequeno">Fratura maior: quadril, coluna (clínica), antebraço distal ou úmero proximal. O traço vertical marca a média de pessoas do mesmo sexo e idade. O intervalo é de incerteza de 95% e reflete a imprecisão das razões de risco publicadas e a divergência entre as fontes de incidência; <strong>não</strong> inclui o erro de estrutura do modelo.</p>
+      <p id="modo" class="pequeno"></p>
+    </div>
+    <div class="cartao">
+      <h2>Contexto para a decisão</h2>
+      <table>
+        <tr><td>Probabilidade de morrer em 10 anos (risco competitivo)</td><td class="n" id="pMorte"></td></tr>
+        <tr><td>Limiar de intervenção pelo método NOGG, recalculado neste modelo<br><span class="pequeno">fratura maior de mulher da mesma idade, IMC 25, com fratura prévia</span></td><td class="n" id="lInt"></td></tr>
+        <tr><td>Faixa em que a densitometria mais muda a conduta (método NOGG)</td><td class="n" id="lAval"></td></tr>
+      </table>
+      <p class="pequeno">Os limiares publicados para o Brasil foram derivados com o FRAX e não devem ser aplicados diretamente a este modelo, pois as probabilidades diferem. Os valores acima reaplicam a mesma lógica aqui e também carecem de validação.</p>
+      <details><summary>Como cada informação alterou a taxa de fratura</summary>
+        <table><tr><th></th><th class="n">Quadril</th><th class="n">Não-quadril</th><th class="n">Morte</th></tr>
+        <tr><td>Razão de taxas em relação à média do mesmo sexo e idade</td><td class="n" id="rQ"></td><td class="n" id="rN"></td><td class="n" id="rD"></td></tr></table>
+      </details>
+    </div>
+  </section>
+</div>
+</main>
+<footer>
+  <p>FraturaBR <span id="versao"></span> — código aberto (licença MIT), funciona offline; nenhum dado sai deste computador. Métodos, provas matemáticas, fontes e limitações em <code>docs/METODOS.md</code>; comparação com outras calculadoras em <code>benchmark/RESULTADOS.md</code>. FRAX é marca registrada de seus titulares; este projeto é independente e não reproduz o algoritmo do FRAX.</p>
+</footer>
+<script src="src/motor.js"></script>
+<script src="src/dados/demografia.js"></script>
+<script src="src/dados/incidencia.js"></script>
+<script src="src/dados/parametros.js"></script>
+<script src="src/modelo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, M = FBR.modelo;
+  document.querySelectorAll('select.tri').forEach(function (s) { s.innerHTML = '<option value="">Não informado</option><option value="nao">Não</option><option value="sim">Sim</option>'; });
+  $('versao').textContent = M.versao;
+  function tri(id) { var v = $(id).value; return v === '' ? undefined : v === 'sim'; }
+  function num(id) { var v = $(id).value; return v === '' ? undefined : Number(String(v).replace(',', '.')); }
+  function pct(x) { var v = 100 * x; return (v < 10 ? v.toFixed(1) : v.toFixed(0)).replace('.', ',') + '%'; }
+  function paciente() {
+    var p = { sexo: $('sexo').value, idade: num('idade') }, peso = num('peso'), alt = num('altura');
+    if (peso && alt) { p.imc = peso / Math.pow(alt / 100, 2); $('imcTexto').textContent = 'IMC: ' + p.imc.toFixed(1).replace('.', ',') + ' kg/m²'; } else $('imcTexto').textContent = 'Sem peso e altura, o cálculo usa a distribuição de IMC da população.';
+    var f = $('fratura').value, rec = $('recente').value;
+    if (f === 'nao' && !rec) p.fraturaPrevia = false;
+    else if (f !== '' || rec) { p.fraturaPrevia = { numero: /^\d$/.test(f) ? Number(f) : undefined }; if (rec) { p.fraturaPrevia.recente = true; p.fraturaPrevia.sitio = rec; } }
+    ['parental', 'tabagismo', 'alcool', 'artriteReumatoide'].forEach(function (k) { p[k] = tri(k); });
+    if ($('glicocorticoide').value) p.glicocorticoide = $('glicocorticoide').value;
+    if ($('diabetes').value) p.diabetes = $('diabetes').value;
+    if ($('quedas').value !== '') p.quedas = Number($('quedas').value);
+    p.tScoreColo = num('tColo'); p.tScoreColuna = num('tColuna');
+    return p;
+  }
+  function barra(id, marca, valor, media) { var esc = Math.max(0.2, 1.25 * Math.max(valor, media)); $(id).style.width = Math.min(100, 100 * valor / esc) + '%'; $(marca).style.left = Math.min(100, 100 * media / esc) + '%'; }
+  function atualizar() {
+    var p = paciente(), fonte = $('fonte').value, r;
+    try { r = M.calcular(p, { fonte: fonte, simulacoes: 300 }); }
+    catch (e) { $('erro').hidden = false; $('erro').textContent = 'Não foi possível calcular: ' + e.message + '.'; $('res').style.opacity = .3; return; }
+    $('erro').hidden = true; $('res').style.opacity = 1;
+    $('pMaior').textContent = pct(r.maior); $('pQuadril').textContent = pct(r.quadril);
+    $('icMaior').textContent = 'incerteza: ' + pct(r.intervalo.maior[0]) + ' a ' + pct(r.intervalo.maior[1]);
+    $('icQuadril').textContent = 'incerteza: ' + pct(r.intervalo.quadril[0]) + ' a ' + pct(r.intervalo.quadril[1]);
+    barra('bMaior', 'mMaior', r.maior, r.mediaPopulacional.maior); barra('bQuadril', 'mQuadril', r.quadril, r.mediaPopulacional.quadril);
+    function comp(v, m) { var q = v / m; return 'Média do mesmo sexo e idade: ' + pct(m) + ' (' + (q >= 1 ? q.toFixed(1).replace('.', ',') + ' vez(es) a média' : pct(q).replace('%', '') + '% da média') + ')'; }
+    $('cMaior').textContent = comp(r.maior, r.mediaPopulacional.maior); $('cQuadril').textContent = comp(r.quadril, r.mediaPopulacional.quadril);
+    $('modo').textContent = r.comDMO ? 'Cálculo com densitometria (T-score do colo femoral).' : 'Cálculo sem densitometria.';
+    $('pMorte').textContent = pct(r.morte);
+    var L = M.limiares(p.idade, { fonte: fonte });
+    $('lInt').textContent = pct(L.intervencao); $('lAval').textContent = pct(L.avaliacaoInferior) + ' a ' + pct(L.avaliacaoSuperior);
+    ['Q', 'N', 'D'].forEach(function (k) { $('r' + k).textContent = '× ' + r.razoesNaIdade[k].toFixed(2).replace('.', ','); });
+  }
+  document.querySelectorAll('input, select').forEach(function (e) { e.addEventListener('input', atualizar); e.addEventListener('change', atualizar); });
+  atualizar();
+})();
+</script>
+</body>
+</html>
