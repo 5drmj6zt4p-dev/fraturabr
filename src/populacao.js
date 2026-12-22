@@ -2,22 +2,21 @@
  * populacao.js — população sintética brasileira para verificação e benchmark.
  * Sorteia pessoas com as mesmas prevalências usadas nos normalizadores do modelo
  * (fatores independentes entre si, salvo quando `correlacao` > 0) e, opcionalmente,
- * um T-score do colo coerente com os fatores (T | x ~ Normal(mu + delta(x) - deltaMédio, dp)).
+ * um T-score do colo coerente com os fatores (T | x ~ Normal(mu + delta(x) - deltaMédio, dp condicional), de modo que o DP marginal seja o publicado).
  */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports;
   var modelo = node ? require('./modelo.js') : root.FBR.modelo;
-  var P = node ? require('./dados/parametros.js') : root.FBR.parametros;
   var demografia = node ? require('./dados/demografia.js') : root.FBR.demografia;
   var motor = node ? require('./motor.js') : root.FBR.motor;
 
   function sortear(pop, u) { var ac = 0; for (var i = 0; i < pop.length; i++) { ac += pop[i][1]; if (u < ac) return pop[i][0]; } return pop[pop.length - 1][0]; }
 
-  /** Uma pessoa de sexo e idade dados. opcoes: { comDMO, correlacao (0..1), imcContinuo } */
+  /** Uma pessoa de sexo e idade dados. opcoes: { comDMO, correlacao (0..1) } */
   function pessoa(sexo, idade, rng, opcoes) {
     opcoes = opcoes || {};
-    var F = modelo.criarFatores(sexo, true, null).F, pac = { sexo: sexo, idade: idade }, dT = 0, dBarra = 0;
+    var F = modelo.criarFatores(sexo, true, null).F, pac = { sexo: sexo, idade: idade }, dT = 0;
     // fragilidade latente comum: com correlacao > 0, os fatores tendem a coexistir (cópula gaussiana)
     var comum = rng.normal(), rho = opcoes.correlacao || 0;
     modelo.NOMES.forEach(function (n) {
@@ -25,7 +24,6 @@
       if (rho > 0 && n !== 'imc') u = 1 - motor.fdaNormal(Math.sqrt(rho) * comum + Math.sqrt(1 - rho) * rng.normal());
       else u = rng.uniforme();
       var v = sortear(pop, u);
-      pop.forEach(function (e) { var nv = F[n].nivel(e[0], idade); dBarra += e[1] * (nv ? nv.dT : 0); });
       var nvv = F[n].nivel(v, idade); dT += nvv ? nvv.dT : 0;
       if (n === 'glicocorticoide') pac[n] = v ? 'media' : 'nao';
       else if (n === 'imc') pac[n] = v;
@@ -34,8 +32,8 @@
       else pac[n] = !!v;
     });
     if (opcoes.comDMO) {
-      var mm = P.dmo.mediaT[sexo], mu = mm.ancora + mm.inclinacao * (Math.min(Math.max(idade, 45), 90) - mm.idade);
-      pac.tScoreColo = mu + dT - dBarra + P.dmo.dpT[sexo] * rng.normal();
+      var d = modelo.distribuicaoT(sexo, idade);
+      pac.tScoreColo = d.media + dT - d.dBarra + d.dpCond * rng.normal();
     }
     return pac;
   }

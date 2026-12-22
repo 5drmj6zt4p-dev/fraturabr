@@ -11,12 +11,13 @@ Uma linha por participante, sem nome, documento, endereço ou datas completas:
 
 | Coluna | Conteúdo |
 |---|---|
-| sexo, idade, peso e altura (ou IMC) | linha de base |
+| sexo, idade, peso e altura (ou IMC) | linha de base; sexo escrito como mulher/homem ou feminino/masculino |
 | fratura_previa, parental, tabagismo, alcool, artrite_reumatoide, glicocorticoide, diabetes | 0/1 |
 | quedas | número no ano anterior (0, 1, 2, 3 ou mais) |
 | tscore_colo, tscore_coluna | quando houver densitometria |
 | tempo_anos | da linha de base até o primeiro evento ou o fim do seguimento |
 | evento | 0 = sem evento; 1 = quadril; 2 = outra fratura maior; 3 = morte |
+| tempo_quadril, evento_quadril (opcionais) | tempo até a fratura de quadril, a morte ou o fim do seguimento, ignorando outras fraturas; 0 = sem evento, 1 = quadril, 3 = morte. Sem elas, quem teve antes outra fratura maior é censurado nessa data na análise do quadril |
 | frax_maior, frax_quadril | os valores do FRAX já calculados pelos autores (%), com a indicação de qual versão do FRAX Brasil foi usada |
 
 Os valores do FRAX já existem nas planilhas dos dois grupos (foram publicados em forma agregada); não é preciso consultar o site do FRAX.

@@ -13,7 +13,7 @@
  * componente não-quadril é obtida por  N = (MOF - w*Q)/(1 - w), com w = 0,25 (fração de quadril entre
  * as fraturas maiores nas coortes) [CALC]. Ver docs/METODOS.md, seção 4.2.
  *
- * Referências (lista completa em docs/EVIDENCIAS.md):
+ * Referências (lista completa em docs/REFERENCIAS.md):
  *  K23  Kanis et al. Osteoporos Int 2023;34:2027 (fratura prévia; 64 coortes)
  *  K26  Kanis et al. Osteoporos Int 2026;37:1067 (DMO; 53 coortes)
  *  V24  Vandenput et al. Osteoporos Int 2024;35:469 (quedas; 46 coortes)
@@ -77,7 +77,7 @@
       semDMO: { M: { Q: 1.64, N: nh(1.23, 1.64) }, H: { Q: 1.78, N: nh(1.40, 1.78) } },
       comDMO: { M: { Q: 1.52, N: nh(1.17, 1.52) }, H: { Q: 1.65, N: nh(1.30, 1.65) } },
       epQ: 0.05, epN: 0.03, D: { M: 1.81, H: 1.69 },
-      deltaT: { M: -0.105, H: -0.18 }, // [CALC] ln(1,68/1,52)/ln(2,6) e ln(1,98/1,65)/ln(2,7)
+      deltaT: { M: -0.08, H: -0.08 }, // [CALC] -ln(1,64/1,52)/ln(2,61) e -ln(1,78/1,65)/ln(2,73): diferença de T-score que concilia as razões de quadril com e sem DMO usadas acima
       prevalencia: { faixas: [60, 70, 80], M: [0.13, 0.11, 0.08, 0.05], H: [0.18, 0.16, 0.12, 0.08] } // [APROX] PNS 2019, ELSI-Brasil, Vigitel, SPAH
     },
 
@@ -103,7 +103,8 @@
     /* ---------- Artrite reumatoide (K25), ajustada pelo uso de glicocorticoide ---------- */
     artriteReumatoide: {
       idades: [40, 50, 60, 70, 80, 90],
-      Q: [2.53, 1.99, 1.56, 1.23, 0.96, 0.76].map(function (v) { return Math.max(1, v * 1.74 / 1.93); }), epQ: 0.12, // piso em 1,0 (decisão deste modelo)
+      Q: [2.53, 1.99, 1.56, 1.23, 0.96, 0.76].map(function (v) { return Math.max(1, v * 1.74 / 1.93); }), epQ: 0.12, // piso em 1,0 no valor central (decisão deste modelo)
+      // N: razão de MOF por idade, sem decompor o quadril: K25 não publica a parcela não-quadril por idade e, antes dos 65 anos, quadril é <20% das MOF
       N: [1.42, 1.37, 1.33, 1.28, 1.24, 1.20].map(function (v) { return v * 1.39 / 1.49; }), epN: 0.06,
       D: { M: 1.31, H: 1.13 },
       prevalencia: { M: 0.007, H: 0.0025 } // [APROX] Senna 2004 (Montes Claros): 0,46% no total
@@ -114,9 +115,10 @@
       pontos: [17, 22, 27.5, 32.5, 38], // valor representativo de cada categoria, para interpolar
       semDMO: { M: { Q: [2.11, 1, 0.74, 0.63, 0.59], N: [nh(1.46, 2.11), 1, nh(0.90, 0.74), nh(0.82, 0.63), nh(0.77, 0.59)] },
                 H: { Q: [2.58, 1, 0.71, 0.61, 0.81], N: [nh(2.08, 2.58), 1, nh(0.83, 0.71), nh(0.78, 0.61), nh(0.89, 0.81)] } },
-      comDMO: { M: { Q: [1.69, 1, 0.99, 0.97, 1.24], N: [nh(1.16, 1.69), 1, nh(1.07, 0.99), nh(1.12, 0.97), nh(1.21, 1.24)] },
+      comDMO: { M: { Q: [1.69, 1, 0.99, 0.97, 1.24], N: [Math.max(1, nh(1.16, 1.69)), 1, // nh daria 0,98: artefato de w fixo; baixo peso não é tratado como protetor
+                           nh(1.07, 0.99), nh(1.12, 0.97), nh(1.21, 1.24)] },
                 H: { Q: [1.46, 1, 1.06, 1.10, 1.70], N: [nh(1.25, 1.46), 1, nh(1.06, 1.06), nh(1.14, 1.10), nh(1.54, 1.70)] } },
-      ep: 0.06,
+      epRelativo: 0.15, // incerteza proporcional: ln(razão) x (1 + 0,15 z), comum a todas as categorias (IC95% de ±30% do efeito; aproxima os IC de H25)
       D: { M: [1.60, 1, 0.92, 1.08, 1.31], H: [1.71, 1, 0.96, 1.07, 1.27] },
       deltaT: { M: [-0.5, 0, 0.2, 0.6, 1.0], H: [-0.8, 0, 0.5, 0.8, 1.1] }, // H25: T-score médio do colo por categoria, relativo ao peso normal
       // PNS 2019 (medidas aferidas): 40-59 a e ≥60 a; partição da obesidade em I e II+ pelo BRAZOS [APROX]
@@ -135,20 +137,21 @@
       // âncora no SPAH (São Paulo, ≥65 a, Hologic): mulheres 0,656 ± 0,123 aos 72,9 a; homens 0,749 ± 0,131 aos 72,3 a (Domiciano 2014).
       // Inclinação por idade: mulheres 0,62%/ano após a menopausa (Szejnfeld 1995); homens, Zerbini 2000 convertido para Hologic [CALC].
       mediaT: { M: { ancora: -1.68, idade: 73, inclinacao: -0.039 }, H: { ancora: -0.91, idade: 72, inclinacao: -0.029 } },
-      dpT: { M: 1.03, H: 1.09 }
+      dpT: { M: 1.03, H: 1.09 }, // DP MARGINAL na população; o modelo usa o DP condicional aos fatores (modelo.js, distribuicaoT)
+      epMediaT: 0.15,            // julgamento deste modelo: incerteza (em DP) de extrapolar o SPAH para o Brasil
     },
 
     /* ---------- Quedas nos últimos 12 meses (V24; morte: K23q) ---------- */
     quedas: {
       // razão conforme o número de quedas (1, 2, ≥3) contra nenhuma
       M: { Q: [1.28, 1.57, 1.73], N: [nh(1.27, 1.28), nh(1.48, 1.57), nh(1.68, 1.73)] },
-      H: { Q: [1.58, 2.43, 4.00], N: [nh(1.48, 1.58), nh(2.13, 2.43), nh(2.45, 4.00)] },
+      H: { Q: [1.58, 2.43, 4.00], N: [nh(1.48, 1.58), nh(2.13, 2.43), Math.max(nh(2.13, 2.43), nh(2.45, 4.00))] }, // nh(2,45; 4,00) = 1,93 < 2,03: artefato de w fixo; impõe-se monotonicidade
       ep: { M: 0.06, H: 0.15 },
       // modificação pela idade: razão "≥1 queda" por idade dividida pela razão global do mesmo sexo e desfecho
       idades: [40, 50, 60, 70, 80, 90],
       porIdade: { M: { Q: [2.63, 2.21, 1.85, 1.55, 1.30, 1.09].map(function (v) { return v / 1.36; }), N: [1.73, 1.61, 1.50, 1.40, 1.30, 1.21].map(function (v) { return v / 1.37; }) },
                   H: { Q: [2.21, 2.03, 1.87, 1.72, 1.58, 1.46].map(function (v) { return v / 1.59; }), N: [2.05, 1.90, 1.75, 1.62, 1.50, 1.38].map(function (v) { return v / 1.50; }) } },
-      D: [1.05, 1.54, 1.66],
+      D: [1.05, 1.54, 1.66],               // Kanis 2023, Tabela 2 (sem DMO); a fonte não dá valores por idade: usado constante
       // ELSI-Brasil: ≥60 a 30,2% M / 18,4% H; ≥50 a: 10,4% uma queda e 10,8% recorrentes [APROX por faixa]
       prevalencia: { faixas: [60, 75], M: [0.22, 0.28, 0.36], H: [0.14, 0.17, 0.24], reparticao: [0.5, 0.25, 0.25] }
     },
@@ -158,14 +161,21 @@
       comDMO: { Q: { sim: 1.76, menos5: 1.41, de5a10: 1.53, mais10: 2.12 },
                 N: { sim: nh(1.32, 1.76), menos5: 1.0, de5a10: nh(1.24, 1.53), mais10: nh(1.54, 2.12) } },
       expoenteSemDMO: { Q: 0.50, N: 0.63 }, // [CALC] ln(1,33)/ln(1,76) e ln(1,19)/ln(1,32): sem a DMO o efeito aparente é menor
-      epQ: 0.091, epN: 0.05, D: 1.80,       // morte: Emerging Risk Factors Collaboration
-      deltaT: { M: 0.59, H: 0.38 },         // Schwartz 2011: para o mesmo risco, o T-score do diabético é maior
+      epQ: 0.091, epN: 0.05,
+      // Morte: 1,80 (Emerging Risk Factors Collaboration 2011) situado aos 68 anos, idade típica das mortes naquele
+      // consórcio, com queda de 3,2% por ano de idade [CALC]: inclinação de Alegre-Díaz 2016 (Cidade do México: 5,4 aos
+      // 35-59, 3,1 aos 60-74 e 1,9 aos 75-84 anos). Piso 1,0 nos mais velhos (Suécia, ≥75 anos com bom controle: 0,95) e
+      // teto 2,6, como no glicocorticoide. Diagnóstico há menos de 5 anos: metade do efeito em escala log [CALC], de
+      // Barnett 2006 (diagnóstico aos 60-70 anos: 1,38-1,40; aos 70 ou mais: 1,13-1,19).
+      D: { idades: [56.5, 68, 86.4], v: [2.60, 1.80, 1.00], expoenteMenos5: 0.5 },
+      deltaT: { M: 0.2, H: 0.2 },           // Manitoba (Leslie 2018): T-score médio 0,2 DP maior no diabético (-1,2 contra -1,4). Não confundir com os 0,59/0,38 de Schwartz 2011, que são equivalência de RISCO
       prevalencia: { faixas: [55, 65], M: [0.084, 0.158, 0.227], H: [0.069, 0.136, 0.202] } // PNS 2019 (autorreferido)
     },
 
     /* ---------- Discordância entre T-score da coluna lombar e do colo (L11) ---------- */
     colunaLombar: { N: 1.12, ep: 0.027 }, // por unidade de T-score em que a coluna está abaixo do colo; só fraturas não-quadril
 
+    incertezaFonteUnica: 0.10, // julgamento: erro (em log) da incidência quando se escolhe uma só fonte (amostragem do BRAVOS; cobertura do SIH)
     incertezaRazaoMOF: 0.20 // em escala log, sobre (razão - 1): divergência entre Islândia e Malmö
   };
 

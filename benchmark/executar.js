@@ -8,7 +8,8 @@ const motor = require('../src/motor.js'), modelo = require('../src/modelo.js'), 
 const { garvan } = require('./comparadores/garvan.js'), { qfracture } = require('./comparadores/qfracture2012.js');
 const FRAX = require('./comparadores/frax_referencia.js'), { avaliar } = require('./metricas.js');
 const N = Number(process.argv[2]) || 60000;
-const pc = (x, d) => (100 * x).toFixed(d === undefined ? 1 : d), f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
+const dec = (x, d) => x.toFixed(d).replace('.', ','), v = x => String(x).replace('.', ','); // vírgula decimal só nos números formatados
+const pc = (x, d) => dec(100 * x, d === undefined ? 1 : d), f2 = x => dec(x, 2), f3 = x => dec(x, 3);
 const L = []; const out = s => L.push(s); const json = {};
 const tabela = (cab, linhas) => { out('| ' + cab.join(' | ') + ' |'); out('|' + cab.map(() => '---').join('|') + '|'); linhas.forEach(l => out('| ' + l.join(' | ') + ' |')); out(''); };
 const SO_FRAX = { imc: 25, fraturaPrevia: false, parental: false, tabagismo: false, glicocorticoide: 'nao', alcool: false, artriteReumatoide: false };
@@ -23,8 +24,11 @@ out('');
 out('## 1. Conferência dos comparadores reimplementados');
 out('');
 const g = garvan({ sexo: 'M', idade: 60, tScoreColo: -2.5, fraturasPrevias: 1, quedas: 1 }).quadril;
-out('- **Garvan** (equações do Apêndice S1 de Ahmed 2014): caso de teste do apêndice — mulher, 60 anos, T-score −2,5, 1 fratura, 1 queda; quadril em 10 anos esperado 0,109; obtido **' + g.toFixed(5) + '**.');
-out('- **QFracture-2012** (porte do código aberto da ClinRisk, LGPL-3): sem caso de teste oficial publicado; o porte foi conferido linha a linha com o código C, mas **não** contra o executável original. Aviso da licença: ver `benchmark/comparadores/qfracture2012.js`.');
+out('- **Garvan** (equações do Apêndice S1 de Ahmed 2014): caso de teste do apêndice — mulher, 60 anos, T-score −2,5, 1 fratura, 1 queda; quadril em 10 anos esperado 0,109; obtido **' + dec(g, 5) + '**.');
+out('- **QFracture-2012** (porte do código aberto da ClinRisk, LGPL-3): sem caso de teste oficial publicado; coeficientes, transformações e centragens foram conferidos com os quatro arquivos C, mas o porte **não** foi conferido contra o executável original. A versão 2012 em código aberto não tem interações com a idade: nos quatro arquivos a seção "Sum from interaction terms" está vazia.');
+out('');
+out('> Aviso exigido pela licença do QFracture-2012, válido para todos os escores QFracture deste relatório: ' + require('./comparadores/qfracture2012.js').AVISO);
+out('');
 out('- **FRAX**: algoritmo fechado. Entram aqui apenas valores publicados (tabelas em papel do modelo original e artigo do modelo atualizado em 2023).');
 out('');
 json.garvanTeste = g;
@@ -37,17 +41,17 @@ out('');
 out('**2a. FRAX atualizado (2023): 65 anos, fratura prévia, IMC 25, sem DMO**');
 out('');
 tabela(['Sexo', 'FRAX 2023 (publicado)', 'FraturaBR base BRAVOS', 'FraturaBR base consenso', 'FraturaBR base SIH/SUS 2022'],
-  ['M', 'H'].map(s => [s === 'M' ? 'Mulher' : 'Homem', FRAX.atualizado.ancora65[s].maior + ' / ' + FRAX.atualizado.ancora65[s].quadril]
+  ['M', 'H'].map(s => [s === 'M' ? 'Mulher' : 'Homem', v(FRAX.atualizado.ancora65[s].maior) + ' / ' + v(FRAX.atualizado.ancora65[s].quadril)]
     .concat(['bravos', 'consenso', 'sih'].map(f => { const r = prob(Object.assign({ sexo: s, idade: 65 }, SO_FRAX, { fraturaPrevia: true }), { fonte: f }); return pc(r.maior) + ' / ' + pc(r.quadril); }))));
 out('**2b. FRAX atualizado (2023): mulher com fratura prévia, IMC 25, sem DMO, por idade (valores do FRAX lidos da Fig. 3 do artigo)**');
 out('');
 const mf = FRAX.atualizado.mulherFraturaPrevia;
 tabela(['Idade', 'FRAX 2023', 'FraturaBR BRAVOS', 'FraturaBR consenso', 'FraturaBR SIH'],
-  mf.idades.map((id, k) => [id, mf.maior[k] + ' / ' + mf.quadril[k]].concat(['bravos', 'consenso', 'sih'].map(f => { const r = prob(Object.assign({ sexo: 'M', idade: id }, SO_FRAX, { fraturaPrevia: true }), { fonte: f }); return pc(r.maior) + ' / ' + pc(r.quadril); }))));
+  mf.idades.map((id, k) => [id, v(mf.maior[k]) + ' / ' + v(mf.quadril[k])].concat(['bravos', 'consenso', 'sih'].map(f => { const r = prob(Object.assign({ sexo: 'M', idade: id }, SO_FRAX, { fraturaPrevia: true }), { fonte: f }); return pc(r.maior) + ' / ' + pc(r.quadril); }))));
 out('**2c. FRAX original (2015), sem fatores de risco, IMC 25, sem DMO**');
 out('');
 tabela(['Idade', 'Mulher: FRAX original', 'Mulher: FraturaBR consenso', 'Homem: FRAX original', 'Homem: FraturaBR consenso'],
-  FRAX.original.idades.map((id, k) => { const l = [id]; ['M', 'H'].forEach(s => { const r = prob(Object.assign({ sexo: s, idade: id }, SO_FRAX)); l.push(FRAX.original.semFatores[s].maior[k] + ' / ' + FRAX.original.semFatores[s].quadril[k], pc(r.maior) + ' / ' + pc(r.quadril)); }); return l; }));
+  FRAX.original.idades.map((id, k) => { const l = [id]; ['M', 'H'].forEach(s => { const r = prob(Object.assign({ sexo: s, idade: id }, SO_FRAX)); l.push(v(FRAX.original.semFatores[s].maior[k]) + ' / ' + v(FRAX.original.semFatores[s].quadril[k]), pc(r.maior) + ' / ' + pc(r.quadril)); }); return l; }));
 
 /* ---------- 3. Reprodução do FRAX original com a epidemiologia original ---------- */
 out('## 3. O motor reproduz o FRAX quando recebe a epidemiologia do FRAX?');
@@ -57,7 +61,7 @@ out('');
 const io = FRAX.incidenciaOriginal;
 const baseOriginal = s => { const b = modelo.basePadrao(s); return { quadril: a => motor.interpLogLinear(io.centros, io[s].map(v => v / 1e5), a, 'plana'), razaoMOF: b.razaoMOF, morte: b.morte, logDP: () => 0 }; };
 const linhas3 = []; json.reproducaoOriginal = [];
-FRAX.original.idades.forEach((id, k) => { const l = [id]; ['M', 'H'].forEach(s => { const r = prob(Object.assign({ sexo: s, idade: id }, SO_FRAX), { base: baseOriginal(s) }); l.push(FRAX.original.semFatores[s].quadril[k], pc(r.quadril), FRAX.original.semFatores[s].maior[k], pc(r.maior)); json.reproducaoOriginal.push({ sexo: s, idade: id, fraxQ: FRAX.original.semFatores[s].quadril[k], nossoQ: 100 * r.quadril, fraxM: FRAX.original.semFatores[s].maior[k], nossoM: 100 * r.maior }); }); linhas3.push(l); });
+FRAX.original.idades.forEach((id, k) => { const l = [id]; ['M', 'H'].forEach(s => { const r = prob(Object.assign({ sexo: s, idade: id }, SO_FRAX), { base: baseOriginal(s) }); l.push(v(FRAX.original.semFatores[s].quadril[k]), pc(r.quadril), v(FRAX.original.semFatores[s].maior[k]), pc(r.maior)); json.reproducaoOriginal.push({ sexo: s, idade: id, fraxQ: FRAX.original.semFatores[s].quadril[k], nossoQ: 100 * r.quadril, fraxM: FRAX.original.semFatores[s].maior[k], nossoM: 100 * r.maior }); }); linhas3.push(l); });
 tabela(['Idade', 'M quadril FRAX', 'M quadril motor', 'M maior FRAX', 'M maior motor', 'H quadril FRAX', 'H quadril motor', 'H maior FRAX', 'H maior motor'], linhas3);
 out('**Efeito relativo de um fator isolado sobre a fratura maior (razão entre a probabilidade com o fator e sem fatores), FRAX original × FraturaBR (base consenso), mulheres:**');
 out('');
@@ -66,6 +70,7 @@ tabela(['Fator'].concat(uf.idades.map(i => i + ' a: FRAX / FraturaBR')),
   [['fraturaPrevia', 'Fratura prévia', true], ['parental', 'Fratura de quadril em pai ou mãe', true], ['glicocorticoide', 'Glicocorticoide', 'media'], ['tabagismo', 'Tabagismo', true], ['alcool', 'Álcool ≥3 doses/dia', true], ['artriteReumatoide', 'Artrite reumatoide', true]]
     .map(([k, nome, v]) => [nome].concat(uf.idades.map((id, j) => { const a = prob(Object.assign({ sexo: 'M', idade: id }, SO_FRAX)), b = prob(Object.assign({ sexo: 'M', idade: id }, SO_FRAX, { [k]: v })); return f2(uf[k].M[j] / semM[j]) + ' / ' + f2(b.maior / a.maior); }))));
 
+// Pessoas-ano do SPAH: Domiciano et al., Osteoporos Int 2014;25:2805 (tabela de incidência por sexo e faixa 65-69, 70-79 e >=80 anos).
 /* ---------- 4. Validação externa agregada ---------- */
 out('## 4. Validação externa agregada em coortes brasileiras');
 out('');
@@ -85,10 +90,10 @@ const coortes = [
 json.validacaoExterna = [];
 tabela(['Coorte e desfecho', 'Observado', 'Esperado BRAVOS (O/E)', 'Esperado consenso (O/E)', 'Esperado SIH (O/E)', 'IC95% da O/E (consenso)'], coortes.map(c => {
   const l = [c.nome, c.obs], ic = poissonIC(c.obs); let eCons = 0;
-  ['bravos', 'consenso', 'sih'].forEach(f => { const b = modelo.basePadrao(c.sexo, f); const e = c.pa.reduce((s, [a, py]) => s + py * b.quadril(a) * (c.tipo === 'maior' ? b.razaoMOF(a) : 1), 0); if (f === 'consenso') eCons = e; l.push(e.toFixed(1) + ' (' + f2(c.obs / e) + ')'); json.validacaoExterna.push({ coorte: c.nome, base: f, observado: c.obs, esperado: e }); });
+  ['bravos', 'consenso', 'sih'].forEach(f => { const b = modelo.basePadrao(c.sexo, f); const e = c.pa.reduce((s, [a, py]) => s + py * b.quadril(a) * (c.tipo === 'maior' ? b.razaoMOF(a) : 1), 0); if (f === 'consenso') eCons = e; l.push(dec(e, 1) + ' (' + f2(c.obs / e) + ')'); json.validacaoExterna.push({ coorte: c.nome, base: f, observado: c.obs, esperado: e }); });
   l.push(f2(ic[0] / eCons) + ' a ' + f2(ic[1] / eCons)); return l;
 }));
-out('Santa Maria-RS: 2732 pessoas-ano; a distribuição por idade não foi publicada e foi aproximada por uma normal truncada (média 66,8; DP 7,5 anos; ≥55). Eventos derivados das taxas publicadas (quadril 3,3 e fratura maior 15 por mil pessoas-ano). É uma coorte de atenção primária com perfil de risco acima da média (quedas no ano em 48%).');
+out('SPAH: pessoas-ano por faixa etária publicadas em Domiciano et al., Osteoporos Int 2014;25:2805. Santa Maria-RS (Copês et al., Arch Osteoporos 2021;16:126): 2732 pessoas-ano; a distribuição por idade não foi publicada e foi aproximada por uma normal truncada (média 66,8; DP 7,5 anos; ≥55). Eventos derivados das taxas publicadas (quadril 3,3 e fratura maior 15 por mil pessoas-ano). É uma coorte de atenção primária com perfil de risco acima da média (quedas no ano em 48%).');
 out('');
 
 /* ---------- 5. Simulação ---------- */
@@ -151,6 +156,6 @@ for (const c of CENARIOS) {
   json.simulacao.push(reg);
   process.stderr.write('cenário ' + c.id + ' concluído\n');
 }
-fs.writeFileSync(path.join(__dirname, 'RESULTADOS.md'), L.join('\n').replace(/(\d)\.(\d)/g, '$1,$2'), 'utf8');
+fs.writeFileSync(path.join(__dirname, 'RESULTADOS.md'), L.join('\n'), 'utf8');
 fs.writeFileSync(path.join(__dirname, 'resultados.json'), JSON.stringify(json, null, 1), 'utf8');
 console.log('ok: benchmark/RESULTADOS.md');

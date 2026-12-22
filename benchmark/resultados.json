@@ -21,17 +21,17 @@
    "sexo": "M",
    "idade": 55,
    "fraxQ": 0.2,
-   "nossoQ": 0.38658868257971757,
+   "nossoQ": 0.4134075494212545,
    "fraxM": 2.6,
-   "nossoM": 3.206025890839561
+   "nossoM": 3.306575784933688
   },
   {
    "sexo": "H",
    "idade": 55,
    "fraxQ": 0.1,
-   "nossoQ": 0.2905583000206786,
+   "nossoQ": 0.29767544428451,
    "fraxM": 1.8,
-   "nossoM": 1.6840609990417306
+   "nossoM": 1.7054851881080104
   },
   {
    "sexo": "M",
@@ -53,17 +53,17 @@
    "sexo": "M",
    "idade": 65,
    "fraxQ": 0.8,
-   "nossoQ": 1.3837085667587765,
+   "nossoQ": 1.4473356994296775,
    "fraxM": 3.5,
-   "nossoM": 5.656485941537164
+   "nossoM": 5.872700979573266
   },
   {
    "sexo": "H",
    "idade": 65,
    "fraxQ": 0.5,
-   "nossoQ": 0.6416358184848582,
+   "nossoQ": 0.6580582346388796,
    "fraxM": 2,
-   "nossoM": 2.1252478849912393
+   "nossoM": 2.173253036233551
   },
   {
    "sexo": "M",
@@ -85,17 +85,17 @@
    "sexo": "M",
    "idade": 75,
    "fraxQ": 2.9,
-   "nossoQ": 4.701357680588631,
+   "nossoQ": 4.710068587362115,
    "fraxM": 7,
-   "nossoM": 10.981795908489689
+   "nossoM": 11.040753044880379
   },
   {
    "sexo": "H",
    "idade": 75,
    "fraxQ": 1.6,
-   "nossoQ": 1.7929318208430634,
+   "nossoQ": 1.7911918286508093,
    "fraxM": 3.5,
-   "nossoM": 3.6398745353927566
+   "nossoM": 3.651948749084488
   },
   {
    "sexo": "M",
@@ -157,13 +157,13 @@
    "coorte": "SPAH (São Paulo), mulheres ≥65 a — quadril",
    "base": "consenso",
    "observado": 8,
-   "esperado": 4.75804168
+   "esperado": 4.75904008
   },
   {
    "coorte": "SPAH (São Paulo), mulheres ≥65 a — quadril",
    "base": "sih",
    "observado": 8,
-   "esperado": 5.626042780000001
+   "esperado": 5.628596379999999
   },
   {
    "coorte": "SPAH (São Paulo), homens ≥65 a — quadril",
@@ -175,13 +175,13 @@
    "coorte": "SPAH (São Paulo), homens ≥65 a — quadril",
    "base": "consenso",
    "observado": 1,
-   "esperado": 1.6616419799999997
+   "esperado": 1.66396108
   },
   {
    "coorte": "SPAH (São Paulo), homens ≥65 a — quadril",
    "base": "sih",
    "observado": 1,
-   "esperado": 1.80414892
+   "esperado": 1.80947352
   },
   {
    "coorte": "Santa Maria-RS, mulheres ≥55 a — quadril",
@@ -193,13 +193,13 @@
    "coorte": "Santa Maria-RS, mulheres ≥55 a — quadril",
    "base": "consenso",
    "observado": 9,
-   "esperado": 4.4316732100000005
+   "esperado": 4.433208909999999
   },
   {
    "coorte": "Santa Maria-RS, mulheres ≥55 a — quadril",
    "base": "sih",
    "observado": 9,
-   "esperado": 5.271697980000001
+   "esperado": 5.27566818
   },
   {
    "coorte": "Santa Maria-RS, mulheres ≥55 a — fratura maior",
@@ -211,13 +211,13 @@
    "coorte": "Santa Maria-RS, mulheres ≥55 a — fratura maior",
    "base": "consenso",
    "observado": 41,
-   "esperado": 13.698825574584001
+   "esperado": 13.701622653424
   },
   {
    "coorte": "Santa Maria-RS, mulheres ≥55 a — fratura maior",
    "base": "sih",
    "observado": 41,
-   "esperado": 15.812051679171997
+   "esperado": 15.819264619702
   }
  ],
  "simulacao": [
@@ -227,142 +227,142 @@
    "calculadoras": {
     "FraturaBR com DMO": {
      "quadril": {
-      "previstoObservado": 1.0016009223046247,
-      "auc": 0.8406300011069566,
-      "aucEstrato": 0.7719055806728937,
-      "brierEscalado": 0.03925207280258902,
-      "erroAbsolutoMedio": 0.0003089768663116298,
-      "beneficioLiquido": 3.3646048109965636,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 1.001874429916407,
+      "auc": 0.8354626229517353,
+      "aucEstrato": 0.7644901617570954,
+      "brierEscalado": 0.03443958506213207,
+      "erroAbsolutoMedio": 0.00029056205594280677,
+      "beneficioLiquido": 3.151890034364261,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 1.0031754752222681,
-      "auc": 0.7361635791826424,
-      "aucEstrato": 0.6812888956167794,
-      "brierEscalado": 0.03526926626581117,
-      "erroAbsolutoMedio": 0.0004714948585214478,
-      "beneficioLiquido": 2.4314814814814807,
-      "beneficioTratarTodos": -73.42592592592594
+      "previstoObservado": 1.0031116374594964,
+      "auc": 0.7324896420281178,
+      "aucEstrato": 0.6756607999048359,
+      "brierEscalado": 0.03369663483301688,
+      "erroAbsolutoMedio": 0.00044775937610272616,
+      "beneficioLiquido": 2.5277777777777772,
+      "beneficioTratarTodos": -72.81481481481484
      }
     },
     "FraturaBR sem DMO": {
      "quadril": {
-      "previstoObservado": 1.0360352133342436,
-      "auc": 0.7855014558573916,
-      "aucEstrato": 0.6599159003772709,
-      "brierEscalado": 0.017534262005907464,
-      "erroAbsolutoMedio": 0.00762596673576841,
-      "beneficioLiquido": 1.550343642611683,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 1.03995910155199,
+      "auc": 0.7861844576602782,
+      "aucEstrato": 0.664984235247662,
+      "brierEscalado": 0.01825951916098023,
+      "erroAbsolutoMedio": 0.0074343672441514195,
+      "beneficioLiquido": 1.6213058419243982,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 1.017825357829676,
-      "auc": 0.6915517391563282,
-      "aucEstrato": 0.612078966211573,
-      "brierEscalado": 0.01723044103867566,
-      "erroAbsolutoMedio": 0.013913339167248677,
-      "beneficioLiquido": 0.35185185185185147,
-      "beneficioTratarTodos": -73.42592592592594
+      "previstoObservado": 1.0228439962288354,
+      "auc": 0.692219341131088,
+      "aucEstrato": 0.6141759825570232,
+      "brierEscalado": 0.01770051901081382,
+      "erroAbsolutoMedio": 0.01345462252731591,
+      "beneficioLiquido": 0.5111111111111106,
+      "beneficioTratarTodos": -72.81481481481484
      }
     },
     "Emulador tipo FRAX com DMO": {
      "quadril": {
-      "previstoObservado": 0.8147449727487794,
-      "auc": 0.8309577276113281,
-      "aucEstrato": 0.757176452750819,
-      "brierEscalado": 0.0337089255980042,
-      "erroAbsolutoMedio": 0.0030552159496877967,
-      "beneficioLiquido": 3.0147766323024054,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 0.8684874377926735,
+      "auc": 0.8237968284783982,
+      "aucEstrato": 0.7458097042998105,
+      "brierEscalado": 0.029888516099942253,
+      "erroAbsolutoMedio": 0.003087805417685339,
+      "beneficioLiquido": 2.8314432989690714,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 0.8448505551066723,
-      "auc": 0.7247428010336662,
-      "aucEstrato": 0.6650147292744931,
-      "brierEscalado": 0.030712962197154692,
-      "erroAbsolutoMedio": 0.006413640130179247,
-      "beneficioLiquido": 2.1277777777777773,
-      "beneficioTratarTodos": -73.42592592592594
+      "previstoObservado": 0.8781258010828848,
+      "auc": 0.721172131242779,
+      "aucEstrato": 0.6593290151517923,
+      "brierEscalado": 0.029893332841569586,
+      "erroAbsolutoMedio": 0.0063330383192976595,
+      "beneficioLiquido": 2.0648148148148144,
+      "beneficioTratarTodos": -72.81481481481484
      }
     },
     "Emulador tipo FRAX sem DMO": {
      "quadril": {
-      "previstoObservado": 0.9037443746411186,
-      "auc": 0.7749188650331986,
-      "aucEstrato": 0.6350112261866934,
-      "brierEscalado": 0.015703993663573335,
-      "erroAbsolutoMedio": 0.007532421763769525,
-      "beneficioLiquido": 1.479037800687285,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 0.8947291518194838,
+      "auc": 0.7733264245681408,
+      "aucEstrato": 0.632766115895559,
+      "brierEscalado": 0.015976327730755413,
+      "erroAbsolutoMedio": 0.007442714880990247,
+      "beneficioLiquido": 1.541752577319588,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 0.8965815347857442,
-      "auc": 0.6765775882294471,
-      "aucEstrato": 0.5848720379260797,
-      "brierEscalado": 0.015149998490670225,
-      "erroAbsolutoMedio": 0.014238088717822542,
-      "beneficioLiquido": 0.3925925925925925,
-      "beneficioTratarTodos": -73.42592592592594
+      "previstoObservado": 0.8919150108100499,
+      "auc": 0.6775793905841184,
+      "aucEstrato": 0.586715107054311,
+      "brierEscalado": 0.015440865368578915,
+      "erroAbsolutoMedio": 0.013957810890457936,
+      "beneficioLiquido": 0.4833333333333332,
+      "beneficioTratarTodos": -72.81481481481484
      }
     },
     "Garvan com DMO": {
      "quadril": {
-      "previstoObservado": 3.1197996540836357,
-      "auc": 0.8174802820894814,
-      "aucEstrato": 0.7530686523253207,
-      "brierEscalado": -0.3233265121647977,
-      "erroAbsolutoMedio": 0.025639055904124387,
-      "beneficioLiquido": 1.151030927835051,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 2.902023661347184,
+      "auc": 0.8096862460585982,
+      "aucEstrato": 0.7430878165667221,
+      "brierEscalado": -0.2877598061754334,
+      "erroAbsolutoMedio": 0.023841505697609004,
+      "beneficioLiquido": 1.106701030927835,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 3.83062339288656,
-      "auc": 0.7022124466789351,
-      "aucEstrato": 0.6650373157639279,
-      "brierEscalado": -0.5367996743424097,
-      "erroAbsolutoMedio": 0.09636550772456691,
-      "beneficioLiquido": -23.84444444444445,
-      "beneficioTratarTodos": -73.42592592592594
+      "previstoObservado": 3.714282301869809,
+      "auc": 0.6992279666643118,
+      "aucEstrato": 0.6588399773749222,
+      "brierEscalado": -0.5105145575358445,
+      "erroAbsolutoMedio": 0.09463858737006542,
+      "beneficioLiquido": -23.375925925925927,
+      "beneficioTratarTodos": -72.81481481481484
      }
     },
     "QFracture-2012": {
      "quadril": {
-      "previstoObservado": 1.7096233469505653,
-      "auc": 0.7736363644989873,
-      "aucEstrato": 0.6378109177891509,
-      "brierEscalado": -0.037192554873192174,
-      "erroAbsolutoMedio": 0.013205954133501879,
-      "beneficioLiquido": 1.1640893470790383,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 1.6649259572037136,
+      "auc": 0.7750322851556788,
+      "aucEstrato": 0.6477425300889429,
+      "brierEscalado": -0.03297935494107551,
+      "erroAbsolutoMedio": 0.012742527692487238,
+      "beneficioLiquido": 1.2499999999999993,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 1.3167708893772603,
-      "auc": 0.66997945680599,
-      "aucEstrato": 0.5885475685884405,
-      "brierEscalado": -0.018611946620386455,
-      "erroAbsolutoMedio": 0.022744441145628746,
-      "beneficioLiquido": -2.7740740740740746,
-      "beneficioTratarTodos": -73.42592592592594
+      "previstoObservado": 1.286211805481006,
+      "auc": 0.6714888485279413,
+      "aucEstrato": 0.5916338664797057,
+      "brierEscalado": -0.015541438952898945,
+      "erroAbsolutoMedio": 0.021962002572751625,
+      "beneficioLiquido": -2.644444444444444,
+      "beneficioTratarTodos": -72.81481481481484
      }
     },
     "Só idade e sexo": {
      "quadril": {
-      "previstoObservado": 1.093030031615529,
-      "auc": 0.7489572031319073,
-      "aucEstrato": 0.5285975412070408,
-      "brierEscalado": 0.010663861143542563,
-      "erroAbsolutoMedio": 0.009000546225918915,
-      "beneficioLiquido": 0.8984536082474225,
-      "beneficioTratarTodos": -18.40206185567011
+      "previstoObservado": 1.066410733209705,
+      "auc": 0.7484217139878768,
+      "aucEstrato": 0.5282820581797973,
+      "brierEscalado": 0.010673225309765222,
+      "erroAbsolutoMedio": 0.00882958196970041,
+      "beneficioLiquido": 0.8256013745704467,
+      "beneficioTratarTodos": -18.36769759450172
      },
      "maior": {
-      "previstoObservado": 1.0611022876691483,
-      "auc": 0.6551777093310778,
-      "aucEstrato": 0.5167597758651347,
-      "brierEscalado": 0.010281630590815105,
-      "erroAbsolutoMedio": 0.01682556151042708,
+      "previstoObservado": 1.0374981324127777,
+      "auc": 0.6555750816237432,
+      "aucEstrato": 0.5187089402690628,
+      "brierEscalado": 0.010256392237554812,
+      "erroAbsolutoMedio": 0.016343825457376327,
       "beneficioLiquido": 0,
-      "beneficioTratarTodos": -73.42592592592594
+      "beneficioTratarTodos": -72.81481481481484
      }
     }
    }
@@ -373,142 +373,142 @@
    "calculadoras": {
     "FraturaBR com DMO": {
      "quadril": {
-      "previstoObservado": 1.1693388948061454,
-      "auc": 0.8438332850139989,
-      "aucEstrato": 0.7603121236320012,
-      "brierEscalado": 0.02879117715347923,
-      "erroAbsolutoMedio": 0.0016978950489911597,
-      "beneficioLiquido": 2.1256013745704467,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 1.1693385950628852,
+      "auc": 0.8340564051183682,
+      "aucEstrato": 0.7499127429579028,
+      "brierEscalado": 0.026610533838076433,
+      "erroAbsolutoMedio": 0.0017432345583541559,
+      "beneficioLiquido": 2.1293814432989686,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 1.1508188919179243,
-      "auc": 0.7161659821678306,
-      "aucEstrato": 0.6623707643995713,
-      "brierEscalado": 0.023166041397193915,
-      "erroAbsolutoMedio": 0.004406918117638021,
-      "beneficioLiquido": 0.84074074074074,
-      "beneficioTratarTodos": -78.98148148148148
+      "previstoObservado": 1.1503911513001484,
+      "auc": 0.7126989371629178,
+      "aucEstrato": 0.6583761948602106,
+      "brierEscalado": 0.022874277224418704,
+      "erroAbsolutoMedio": 0.004498929814436507,
+      "beneficioLiquido": 0.9111111111111108,
+      "beneficioTratarTodos": -77.98148148148148
      }
     },
     "FraturaBR sem DMO": {
      "quadril": {
-      "previstoObservado": 1.2036391826817692,
-      "auc": 0.7883912426816818,
-      "aucEstrato": 0.6328136153762882,
-      "brierEscalado": 0.012274529750871954,
-      "erroAbsolutoMedio": 0.007262081497304255,
-      "beneficioLiquido": 0.9776632302405502,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 1.2089367313368846,
+      "auc": 0.7831288753808203,
+      "aucEstrato": 0.6345062260169229,
+      "brierEscalado": 0.0128197426462614,
+      "erroAbsolutoMedio": 0.007117251277320558,
+      "beneficioLiquido": 1.1649484536082473,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 1.1665315162974608,
-      "auc": 0.6709298690198885,
-      "aucEstrato": 0.5808451465710129,
-      "brierEscalado": 0.008743510597200244,
-      "erroAbsolutoMedio": 0.013767677755601603,
-      "beneficioLiquido": -0.483333333333333,
-      "beneficioTratarTodos": -78.98148148148148
+      "previstoObservado": 1.17236530209418,
+      "auc": 0.6709748711149208,
+      "aucEstrato": 0.5849805123726116,
+      "brierEscalado": 0.009693654136397778,
+      "erroAbsolutoMedio": 0.013439913924471306,
+      "beneficioLiquido": -0.45370370370370355,
+      "beneficioTratarTodos": -77.98148148148148
      }
     },
     "Emulador tipo FRAX com DMO": {
      "quadril": {
-      "previstoObservado": 0.9553782183616448,
-      "auc": 0.8404722573739656,
-      "aucEstrato": 0.7541856435889511,
-      "brierEscalado": 0.028774599953040325,
-      "erroAbsolutoMedio": 0.0022231792168137705,
-      "beneficioLiquido": 1.9360824742268041,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 1.017690869307002,
+      "auc": 0.8290734341599475,
+      "aucEstrato": 0.7412203275619272,
+      "brierEscalado": 0.025757448695132967,
+      "erroAbsolutoMedio": 0.0028014389728779174,
+      "beneficioLiquido": 1.8573883161512021,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 0.9722713919353697,
-      "auc": 0.711635573429657,
-      "aucEstrato": 0.6537979969848023,
-      "brierEscalado": 0.023471241989053926,
-      "erroAbsolutoMedio": 0.004728653982395398,
-      "beneficioLiquido": 0.8444444444444441,
-      "beneficioTratarTodos": -78.98148148148148
+      "previstoObservado": 1.010048738235043,
+      "auc": 0.7073536060229377,
+      "aucEstrato": 0.6484067464177166,
+      "brierEscalado": 0.022370313396130714,
+      "erroAbsolutoMedio": 0.0055210332273391725,
+      "beneficioLiquido": 0.8444444444444446,
+      "beneficioTratarTodos": -77.98148148148148
      }
     },
     "Emulador tipo FRAX sem DMO": {
      "quadril": {
-      "previstoObservado": 1.0536917012075362,
-      "auc": 0.785811024571412,
-      "aucEstrato": 0.623557740832375,
-      "brierEscalado": 0.013006782210808088,
-      "erroAbsolutoMedio": 0.006859158145365246,
-      "beneficioLiquido": 1.0541237113402064,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 1.0433174937992493,
+      "auc": 0.7780809291458965,
+      "aucEstrato": 0.6213929552800094,
+      "brierEscalado": 0.012975149612046377,
+      "erroAbsolutoMedio": 0.0067622358797055524,
+      "beneficioLiquido": 1.0335051546391754,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 1.030236684753248,
-      "auc": 0.6658091730840235,
-      "aucEstrato": 0.5654998181602556,
-      "brierEscalado": 0.009842525549626724,
-      "erroAbsolutoMedio": 0.012985432166845223,
-      "beneficioLiquido": -0.12592592592592602,
-      "beneficioTratarTodos": -78.98148148148148
+      "previstoObservado": 1.0247676502430407,
+      "auc": 0.66535280534676,
+      "aucEstrato": 0.5687681622359444,
+      "brierEscalado": 0.010493536245147483,
+      "erroAbsolutoMedio": 0.012686315283777028,
+      "beneficioLiquido": -0.0037037037037036813,
+      "beneficioTratarTodos": -77.98148148148148
      }
     },
     "Garvan com DMO": {
      "quadril": {
-      "previstoObservado": 3.6065050671451835,
-      "auc": 0.8202073059749719,
-      "aucEstrato": 0.7460572714754959,
-      "brierEscalado": -0.44430315552371136,
-      "erroAbsolutoMedio": 0.026433612375507072,
-      "beneficioLiquido": -0.8323024054982826,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 3.355017282709746,
+      "auc": 0.8063133000237713,
+      "aucEstrato": 0.7347481751677555,
+      "brierEscalado": -0.38001672754199944,
+      "erroAbsolutoMedio": 0.024658141874330925,
+      "beneficioLiquido": -0.7946735395188993,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 4.367545417627999,
-      "auc": 0.6951350223106145,
-      "aucEstrato": 0.6533165693869865,
-      "brierEscalado": -0.6759934935832241,
-      "erroAbsolutoMedio": 0.09857897868013712,
-      "beneficioLiquido": -27.531481481481485,
-      "beneficioTratarTodos": -78.98148148148148
+      "previstoObservado": 4.234980542007582,
+      "auc": 0.690169498543391,
+      "aucEstrato": 0.6478897263428263,
+      "brierEscalado": -0.6329190533303775,
+      "erroAbsolutoMedio": 0.09696287304521638,
+      "beneficioLiquido": -26.837037037037046,
+      "beneficioTratarTodos": -77.98148148148148
      }
     },
     "QFracture-2012": {
      "quadril": {
-      "previstoObservado": 1.9754481907864048,
-      "auc": 0.778695458692465,
-      "aucEstrato": 0.606807845032217,
-      "brierEscalado": -0.05706085800535665,
-      "erroAbsolutoMedio": 0.01335590836979406,
-      "beneficioLiquido": 0.033848797250859465,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 1.9240656683700004,
+      "auc": 0.7725156197108285,
+      "aucEstrato": 0.6109153011528017,
+      "brierEscalado": -0.051456963800724065,
+      "erroAbsolutoMedio": 0.012975517022143878,
+      "beneficioLiquido": 0.08539518900343643,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 1.5008901792409404,
-      "auc": 0.6535482644016173,
-      "aucEstrato": 0.5548333201483654,
-      "brierEscalado": -0.03915650331592557,
-      "erroAbsolutoMedio": 0.02311095331030616,
-      "beneficioLiquido": -4.31851851851852,
-      "beneficioTratarTodos": -78.98148148148148
+      "previstoObservado": 1.4660244636897077,
+      "auc": 0.6546260376432266,
+      "aucEstrato": 0.5626643849537084,
+      "brierEscalado": -0.03345741630436727,
+      "erroAbsolutoMedio": 0.022406368155682945,
+      "beneficioLiquido": -3.966666666666667,
+      "beneficioTratarTodos": -77.98148148148148
      }
     },
     "Só idade e sexo": {
      "quadril": {
-      "previstoObservado": 1.279457724694242,
-      "auc": 0.7652840237960127,
-      "aucEstrato": 0.5517226051163299,
-      "brierEscalado": 0.008059434000772026,
-      "erroAbsolutoMedio": 0.008603378854920025,
-      "beneficioLiquido": 0.24587628865979388,
-      "beneficioTratarTodos": -20.824742268041238
+      "previstoObservado": 1.2484080603309853,
+      "auc": 0.757679054691399,
+      "aucEstrato": 0.5446942674645222,
+      "brierEscalado": 0.007974790702027001,
+      "erroAbsolutoMedio": 0.008455860754297332,
+      "beneficioLiquido": 0.29793814432989674,
+      "beneficioTratarTodos": -20.549828178694163
      },
      "maior": {
-      "previstoObservado": 1.2214317528151406,
-      "auc": 0.6495502388841997,
-      "aucEstrato": 0.5258012194755655,
-      "brierEscalado": 0.005070705816509147,
-      "erroAbsolutoMedio": 0.01668784239222224,
+      "previstoObservado": 1.1942021021207556,
+      "auc": 0.6473691211764177,
+      "aucEstrato": 0.5265682023397132,
+      "brierEscalado": 0.005689745131876256,
+      "erroAbsolutoMedio": 0.016222533463698452,
       "beneficioLiquido": 0,
-      "beneficioTratarTodos": -78.98148148148148
+      "beneficioTratarTodos": -77.98148148148148
      }
     }
    }
@@ -519,142 +519,142 @@
    "calculadoras": {
     "FraturaBR com DMO": {
      "quadril": {
-      "previstoObservado": 0.8485562326733556,
-      "auc": 0.853383967424629,
-      "aucEstrato": 0.7637013988032914,
-      "brierEscalado": 0.05003917715832362,
-      "erroAbsolutoMedio": 0.002095743601366076,
-      "beneficioLiquido": 4.955498281786942,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 0.8501486851598931,
+      "auc": 0.843934965871338,
+      "aucEstrato": 0.754494951060221,
+      "brierEscalado": 0.04505650855345089,
+      "erroAbsolutoMedio": 0.0021322774981508536,
+      "beneficioLiquido": 4.862542955326461,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 0.8624669809205726,
-      "auc": 0.7388986353288844,
-      "aucEstrato": 0.6757594769587315,
-      "brierEscalado": 0.04135297851446851,
-      "erroAbsolutoMedio": 0.005362654106673384,
-      "beneficioLiquido": 4.024074074074074,
-      "beneficioTratarTodos": -67.72222222222223
+      "previstoObservado": 0.8633694969920849,
+      "auc": 0.7349495657296099,
+      "aucEstrato": 0.670092697390394,
+      "brierEscalado": 0.040091381577835206,
+      "erroAbsolutoMedio": 0.005456887240842779,
+      "beneficioLiquido": 3.6814814814814807,
+      "beneficioTratarTodos": -66.6111111111111
      }
     },
     "FraturaBR sem DMO": {
      "quadril": {
-      "previstoObservado": 0.8774513896188263,
-      "auc": 0.8013309469892438,
-      "aucEstrato": 0.63682476086191,
-      "brierEscalado": 0.024271643962096467,
-      "erroAbsolutoMedio": 0.008338570328804511,
-      "beneficioLiquido": 3.445189003436426,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 0.8808842380464705,
+      "auc": 0.7945541431591664,
+      "aucEstrato": 0.642811811476195,
+      "brierEscalado": 0.022918569802454325,
+      "erroAbsolutoMedio": 0.008151895448157163,
+      "beneficioLiquido": 3.111683848797251,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 0.8771706152343995,
-      "auc": 0.6941225432155402,
-      "aucEstrato": 0.600048991473956,
-      "brierEscalado": 0.02195450631935092,
-      "erroAbsolutoMedio": 0.015326385478102198,
-      "beneficioLiquido": 1.4185185185185178,
-      "beneficioTratarTodos": -67.72222222222223
+      "previstoObservado": 0.881664821872742,
+      "auc": 0.6952888991312497,
+      "aucEstrato": 0.6046204158195428,
+      "brierEscalado": 0.022751852732604383,
+      "erroAbsolutoMedio": 0.014850155830258685,
+      "beneficioLiquido": 1.6796296296296294,
+      "beneficioTratarTodos": -66.6111111111111
      }
     },
     "Emulador tipo FRAX com DMO": {
      "quadril": {
-      "previstoObservado": 0.6900760211269835,
-      "auc": 0.8446186768890834,
-      "aucEstrato": 0.7541092031806024,
-      "brierEscalado": 0.039324606938829554,
-      "erroAbsolutoMedio": 0.004615693435490576,
-      "beneficioLiquido": 4.245189003436426,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 0.7351850110826739,
+      "auc": 0.834973864089399,
+      "aucEstrato": 0.7431341321853006,
+      "brierEscalado": 0.03615379527803486,
+      "erroAbsolutoMedio": 0.004413473333684587,
+      "beneficioLiquido": 4.083333333333334,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 0.7268741140089542,
-      "auc": 0.7251530792158501,
-      "aucEstrato": 0.6602879913059229,
-      "brierEscalado": 0.0310299924037174,
-      "erroAbsolutoMedio": 0.010772535777150333,
-      "beneficioLiquido": 2.622222222222222,
-      "beneficioTratarTodos": -67.72222222222223
+      "previstoObservado": 0.7555094626758436,
+      "auc": 0.7209289471550322,
+      "aucEstrato": 0.6535686483704252,
+      "brierEscalado": 0.030501298546639743,
+      "erroAbsolutoMedio": 0.010169419927069795,
+      "beneficioLiquido": 2.4962962962962965,
+      "beneficioTratarTodos": -66.6111111111111
      }
     },
     "Emulador tipo FRAX sem DMO": {
      "quadril": {
-      "previstoObservado": 0.7668086985963358,
-      "auc": 0.7907497954629559,
-      "aucEstrato": 0.613799418477871,
-      "brierEscalado": 0.01958965924331668,
-      "erroAbsolutoMedio": 0.008565110144995097,
-      "beneficioLiquido": 2.575085910652921,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 0.7581337902491427,
+      "auc": 0.7824248577469043,
+      "aucEstrato": 0.6158333004626316,
+      "brierEscalado": 0.017944796688152964,
+      "erroAbsolutoMedio": 0.008523128890446603,
+      "beneficioLiquido": 2.2618556701030927,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 0.7740349955292319,
-      "auc": 0.6760142661854509,
-      "aucEstrato": 0.5659576360140799,
-      "brierEscalado": 0.015732133915782875,
-      "erroAbsolutoMedio": 0.016741032658290796,
-      "beneficioLiquido": 0.38888888888888884,
-      "beneficioTratarTodos": -67.72222222222223
+      "previstoObservado": 0.7695547572645411,
+      "auc": 0.6769046237445712,
+      "aucEstrato": 0.5683528571814774,
+      "brierEscalado": 0.01596445871358121,
+      "erroAbsolutoMedio": 0.01658796659527777,
+      "beneficioLiquido": 0.5425925925925924,
+      "beneficioTratarTodos": -66.6111111111111
      }
     },
     "Garvan com DMO": {
      "quadril": {
-      "previstoObservado": 2.615801502382505,
-      "auc": 0.8335689523879788,
-      "aucEstrato": 0.7548070009007213,
-      "brierEscalado": -0.17944260573924198,
-      "erroAbsolutoMedio": 0.02319048288237655,
-      "beneficioLiquido": 3.3443298969072153,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 2.4350452237604197,
+      "auc": 0.8226953355481728,
+      "aucEstrato": 0.7445442852876374,
+      "brierEscalado": -0.1698477953590487,
+      "erroAbsolutoMedio": 0.021526837385920372,
+      "beneficioLiquido": 3.0915807560137445,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 3.2900417091453793,
-      "auc": 0.7079417389329309,
-      "aucEstrato": 0.663695790224837,
-      "brierEscalado": -0.38550951925349275,
-      "erroAbsolutoMedio": 0.09038332322095281,
-      "beneficioLiquido": -19.007407407407413,
-      "beneficioTratarTodos": -67.72222222222223
+      "previstoObservado": 3.1905950304264357,
+      "auc": 0.7048218232744659,
+      "aucEstrato": 0.6570174204338707,
+      "brierEscalado": -0.3588463394434931,
+      "erroAbsolutoMedio": 0.08864369374312463,
+      "beneficioLiquido": -18.437037037037044,
+      "beneficioTratarTodos": -66.6111111111111
      }
     },
     "QFracture-2012": {
      "quadril": {
-      "previstoObservado": 1.443815894779595,
-      "auc": 0.7907481213351635,
-      "aucEstrato": 0.6140733473349426,
-      "brierEscalado": -0.0045483621858593,
-      "erroAbsolutoMedio": 0.012889078638643728,
-      "beneficioLiquido": 3.292783505154639,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 1.4041561191642733,
+      "auc": 0.7852805218967079,
+      "aucEstrato": 0.6258110845641063,
+      "brierEscalado": -0.00700794149138817,
+      "erroAbsolutoMedio": 0.012294779301235178,
+      "beneficioLiquido": 3.1037800687285215,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 1.1341488478359307,
-      "auc": 0.6757940098919426,
-      "aucEstrato": 0.5778939340044474,
-      "brierEscalado": 0.003916424161266696,
-      "erroAbsolutoMedio": 0.022552175471968677,
-      "beneficioLiquido": 0.5351851851851837,
-      "beneficioTratarTodos": -67.72222222222223
+      "previstoObservado": 1.1072496520250472,
+      "auc": 0.6786035182639406,
+      "aucEstrato": 0.584551272212985,
+      "brierEscalado": 0.007051753515028181,
+      "erroAbsolutoMedio": 0.021705257333908705,
+      "beneficioLiquido": 0.9055555555555536,
+      "beneficioTratarTodos": -66.6111111111111
      }
     },
     "Só idade e sexo": {
      "quadril": {
-      "previstoObservado": 0.9314174125462817,
-      "auc": 0.7771303713933202,
-      "aucEstrato": 0.5305497355685448,
-      "brierEscalado": 0.019334886416437214,
-      "erroAbsolutoMedio": 0.009663538891446168,
-      "beneficioLiquido": 3.1606529209621996,
-      "beneficioTratarTodos": -15.824742268041238
+      "previstoObservado": 0.9075061558444926,
+      "auc": 0.7685568734521293,
+      "aucEstrato": 0.534025402478263,
+      "brierEscalado": 0.017576001818492393,
+      "erroAbsolutoMedio": 0.009519995722682894,
+      "beneficioLiquido": 2.9049828178694153,
+      "beneficioTratarTodos": -15.893470790378009
      },
      "maior": {
-      "previstoObservado": 0.9180980588378014,
-      "auc": 0.6661058012944241,
-      "aucEstrato": 0.5196011723037777,
-      "brierEscalado": 0.01688241217105879,
-      "erroAbsolutoMedio": 0.017942152091766722,
+      "previstoObservado": 0.8972088917156202,
+      "auc": 0.6674765580821082,
+      "aucEstrato": 0.5245040773696564,
+      "brierEscalado": 0.016860721766178477,
+      "erroAbsolutoMedio": 0.01757557730854723,
       "beneficioLiquido": 0,
-      "beneficioTratarTodos": -67.72222222222223
+      "beneficioTratarTodos": -66.6111111111111
      }
     }
    }
@@ -665,142 +665,142 @@
    "calculadoras": {
     "FraturaBR com DMO": {
      "quadril": {
-      "previstoObservado": 0.9880638224993098,
-      "auc": 0.7988971338187415,
-      "aucEstrato": 0.6907144599739344,
-      "brierEscalado": 0.008862112778159181,
-      "erroAbsolutoMedio": 0.006202069223859686,
-      "beneficioLiquido": 2.203092783505155,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 1.019274865722387,
+      "auc": 0.7957067452855936,
+      "aucEstrato": 0.6875755430482965,
+      "brierEscalado": 0.007511087735216582,
+      "erroAbsolutoMedio": 0.006370987291767079,
+      "beneficioLiquido": 2.2764604810996563,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 0.9941252958069238,
-      "auc": 0.6909852607186777,
-      "aucEstrato": 0.6119469793711387,
-      "brierEscalado": 0.013531513620487323,
-      "erroAbsolutoMedio": 0.014927897758907332,
-      "beneficioLiquido": 0.35185185185185147,
-      "beneficioTratarTodos": -70.90740740740742
+      "previstoObservado": 1.0128021293414176,
+      "auc": 0.6890333925442005,
+      "aucEstrato": 0.6110280551294867,
+      "brierEscalado": 0.012645354442518908,
+      "erroAbsolutoMedio": 0.015238211239971345,
+      "beneficioLiquido": 0.368518518518518,
+      "beneficioTratarTodos": -70.57407407407409
      }
     },
     "FraturaBR sem DMO": {
      "quadril": {
-      "previstoObservado": 1.0320567922781676,
-      "auc": 0.7742562658603839,
-      "aucEstrato": 0.6197080382765904,
-      "brierEscalado": 0.01237912560672505,
-      "erroAbsolutoMedio": 0.007440092991308909,
-      "beneficioLiquido": 1.7637457044673535,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 1.05569625348306,
+      "auc": 0.7740723966443251,
+      "aucEstrato": 0.626513782657079,
+      "brierEscalado": 0.012661517335438521,
+      "erroAbsolutoMedio": 0.007418860236619706,
+      "beneficioLiquido": 1.9824742268041233,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 1.0167414656248537,
-      "auc": 0.673086136775542,
-      "aucEstrato": 0.5723112836305768,
-      "brierEscalado": 0.011035711081056165,
-      "erroAbsolutoMedio": 0.016826781216742515,
-      "beneficioLiquido": -0.17962962962963028,
-      "beneficioTratarTodos": -70.90740740740742
+      "previstoObservado": 1.0351884656045451,
+      "auc": 0.6722337685840832,
+      "aucEstrato": 0.5741370600862707,
+      "brierEscalado": 0.010735287189832965,
+      "erroAbsolutoMedio": 0.016898824437355704,
+      "beneficioLiquido": -0.2703703703703705,
+      "beneficioTratarTodos": -70.57407407407409
      }
     },
     "Emulador tipo FRAX com DMO": {
      "quadril": {
-      "previstoObservado": 0.7756789095450498,
-      "auc": 0.7904698552893052,
-      "aucEstrato": 0.6764554349291543,
-      "brierEscalado": 0.014144051582420047,
-      "erroAbsolutoMedio": 0.006025959917983563,
-      "beneficioLiquido": 1.681958762886598,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 0.8426145067369676,
+      "auc": 0.788970006528634,
+      "aucEstrato": 0.6737265289160268,
+      "brierEscalado": 0.014201766006073369,
+      "erroAbsolutoMedio": 0.0059451155246113595,
+      "beneficioLiquido": 1.8341924398625424,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 0.8244145234891638,
-      "auc": 0.6865908581519018,
-      "aucEstrato": 0.6043560642352865,
-      "brierEscalado": 0.014951173342071966,
-      "erroAbsolutoMedio": 0.014630165747537439,
-      "beneficioLiquido": 0.44074074074074027,
-      "beneficioTratarTodos": -70.90740740740742
+      "previstoObservado": 0.8683695025936868,
+      "auc": 0.6863239364954146,
+      "aucEstrato": 0.6035104288255286,
+      "brierEscalado": 0.01566422438192694,
+      "erroAbsolutoMedio": 0.014630487705874532,
+      "beneficioLiquido": 0.40925925925925893,
+      "beneficioTratarTodos": -70.57407407407409
      }
     },
     "Emulador tipo FRAX sem DMO": {
      "quadril": {
-      "previstoObservado": 0.8726960386819903,
-      "auc": 0.7719864152148688,
-      "aucEstrato": 0.6116092924416253,
-      "brierEscalado": 0.015038765285851019,
-      "erroAbsolutoMedio": 0.006835920556388848,
-      "beneficioLiquido": 1.6776632302405494,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 0.8746989032334819,
+      "auc": 0.7705910757019898,
+      "aucEstrato": 0.6143328065705763,
+      "brierEscalado": 0.015280370474393568,
+      "erroAbsolutoMedio": 0.006801882862481528,
+      "beneficioLiquido": 1.7372852233676974,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 0.8825485713414726,
-      "auc": 0.6709772850448493,
-      "aucEstrato": 0.5614982886447919,
-      "brierEscalado": 0.012768171260723493,
-      "erroAbsolutoMedio": 0.015871140453622003,
-      "beneficioLiquido": -0.05740740740740771,
-      "beneficioTratarTodos": -70.90740740740742
+      "previstoObservado": 0.8867445141898623,
+      "auc": 0.6703253111802492,
+      "aucEstrato": 0.5618520810066112,
+      "brierEscalado": 0.01276459710786948,
+      "erroAbsolutoMedio": 0.015873673320351434,
+      "beneficioLiquido": -0.0759259259259259,
+      "beneficioTratarTodos": -70.57407407407409
      }
     },
     "Garvan com DMO": {
      "quadril": {
-      "previstoObservado": 2.940828009571707,
-      "auc": 0.780419945871529,
-      "aucEstrato": 0.6794560255776478,
-      "brierEscalado": -0.401050072152465,
-      "erroAbsolutoMedio": 0.026034812023027362,
-      "beneficioLiquido": 0.7347079037800692,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 2.8024690135058847,
+      "auc": 0.7774895714228257,
+      "aucEstrato": 0.6758436160355088,
+      "brierEscalado": -0.3599433135074379,
+      "erroAbsolutoMedio": 0.02480637640022867,
+      "beneficioLiquido": 0.7936426116838483,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 3.7053842189387596,
-      "auc": 0.6762839971042184,
-      "aucEstrato": 0.605391747101528,
-      "brierEscalado": -0.518081727632413,
-      "erroAbsolutoMedio": 0.09464875020481373,
-      "beneficioLiquido": -22.620370370370374,
-      "beneficioTratarTodos": -70.90740740740742
+      "previstoObservado": 3.6376188432336147,
+      "auc": 0.6749399096924897,
+      "aucEstrato": 0.6039491415744098,
+      "brierEscalado": -0.5024875906355863,
+      "erroAbsolutoMedio": 0.0935946705461332,
+      "beneficioLiquido": -22.35740740740741,
+      "beneficioTratarTodos": -70.57407407407409
      }
     },
     "QFracture-2012": {
      "quadril": {
-      "previstoObservado": 1.6782213978513516,
-      "auc": 0.7692100856326229,
-      "aucEstrato": 0.6088883770648622,
-      "brierEscalado": -0.052392225932586856,
-      "erroAbsolutoMedio": 0.012867689995902452,
-      "beneficioLiquido": 1.5845360824742263,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 1.6543034117299618,
+      "auc": 0.7706963400506203,
+      "aucEstrato": 0.619698021925955,
+      "brierEscalado": -0.0478919575690846,
+      "erroAbsolutoMedio": 0.012547839605165558,
+      "beneficioLiquido": 1.7735395189003431,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 1.310369706649604,
-      "auc": 0.6643655771313061,
-      "aucEstrato": 0.5631278311026833,
-      "brierEscalado": -0.02286845471144683,
-      "erroAbsolutoMedio": 0.02459076821906243,
-      "beneficioLiquido": -2.231481481481482,
-      "beneficioTratarTodos": -70.90740740740742
+      "previstoObservado": 1.2927504628355442,
+      "auc": 0.6645309613416395,
+      "aucEstrato": 0.5660071893015416,
+      "brierEscalado": -0.021341026925987272,
+      "erroAbsolutoMedio": 0.024216515815753847,
+      "beneficioLiquido": -2.1388888888888897,
+      "beneficioTratarTodos": -70.57407407407409
      }
     },
     "Só idade e sexo": {
      "quadril": {
-      "previstoObservado": 1.034582319294156,
-      "auc": 0.7586656465430097,
-      "aucEstrato": 0.5334358408073908,
-      "brierEscalado": 0.014298594514096097,
-      "erroAbsolutoMedio": 0.007600318444380353,
-      "beneficioLiquido": 1.634020618556701,
-      "beneficioTratarTodos": -18.127147766323027
+      "previstoObservado": 1.0216484786526439,
+      "auc": 0.7571185184094552,
+      "aucEstrato": 0.5370208971235901,
+      "brierEscalado": 0.014484793126037898,
+      "erroAbsolutoMedio": 0.007612540938970839,
+      "beneficioLiquido": 1.6668384879725087,
+      "beneficioTratarTodos": -18.00687285223368
      },
      "maior": {
-      "previstoObservado": 1.0339260541094186,
-      "auc": 0.6617433867806973,
-      "aucEstrato": 0.511325099199394,
-      "brierEscalado": 0.013288847150256689,
-      "erroAbsolutoMedio": 0.01718122482418331,
+      "previstoObservado": 1.0209942598116772,
+      "auc": 0.6605727644861926,
+      "aucEstrato": 0.5132141915340591,
+      "brierEscalado": 0.012930700171844833,
+      "erroAbsolutoMedio": 0.017188421883765386,
       "beneficioLiquido": 0,
-      "beneficioTratarTodos": -70.90740740740742
+      "beneficioTratarTodos": -70.57407407407409
      }
     }
    }
@@ -811,142 +811,142 @@
    "calculadoras": {
     "FraturaBR com DMO": {
      "quadril": {
-      "previstoObservado": 0.9399274081593014,
-      "auc": 0.8038504140504616,
-      "aucEstrato": 0.6872329445114165,
-      "brierEscalado": 0.02515584145545502,
-      "erroAbsolutoMedio": 0.003144087383871687,
-      "beneficioLiquido": 2.521134020618556,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 0.9524819429091722,
+      "auc": 0.7980259845248404,
+      "aucEstrato": 0.6815449309578522,
+      "brierEscalado": 0.022561988655893428,
+      "erroAbsolutoMedio": 0.0036061635242656885,
+      "beneficioLiquido": 2.405326460481099,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 0.9663989610744891,
-      "auc": 0.708732209736121,
-      "aucEstrato": 0.634194467295279,
-      "brierEscalado": 0.02378331087800145,
-      "erroAbsolutoMedio": 0.006438028163904393,
-      "beneficioLiquido": 1.2759259259259252,
-      "beneficioTratarTodos": -71.42592592592595
+      "previstoObservado": 0.97539754336834,
+      "auc": 0.7054379342736772,
+      "aucEstrato": 0.6277958725991739,
+      "brierEscalado": 0.021782389060972074,
+      "erroAbsolutoMedio": 0.006948073882150643,
+      "beneficioLiquido": 0.8666666666666666,
+      "beneficioTratarTodos": -71.24074074074075
      }
     },
     "FraturaBR sem DMO": {
      "quadril": {
-      "previstoObservado": 0.9735644478101645,
-      "auc": 0.7662945430164935,
-      "aucEstrato": 0.5763734970114155,
-      "brierEscalado": 0.013697757639035468,
-      "erroAbsolutoMedio": 0.007061065192003047,
-      "beneficioLiquido": 1.6036082474226798,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 0.9913989082867269,
+      "auc": 0.7638441205374844,
+      "aucEstrato": 0.5812011428034584,
+      "brierEscalado": 0.013379398465146242,
+      "erroAbsolutoMedio": 0.006704315416923705,
+      "beneficioLiquido": 1.7584192439862545,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 0.9826655837868975,
-      "auc": 0.6677804370859781,
-      "aucEstrato": 0.5554114044384374,
-      "brierEscalado": 0.013782913667280572,
-      "erroAbsolutoMedio": 0.013124456096561201,
-      "beneficioLiquido": 0.20370370370370333,
-      "beneficioTratarTodos": -71.42592592592595
+      "previstoObservado": 0.9973093838313468,
+      "auc": 0.6689775632247249,
+      "aucEstrato": 0.5564943452852921,
+      "brierEscalado": 0.013701509376820464,
+      "erroAbsolutoMedio": 0.012561713688796593,
+      "beneficioLiquido": -0.016666666666667,
+      "beneficioTratarTodos": -71.24074074074075
      }
     },
     "Emulador tipo FRAX com DMO": {
      "quadril": {
-      "previstoObservado": 0.7687083920371389,
-      "auc": 0.8061278607786687,
-      "aucEstrato": 0.6905507116042452,
-      "brierEscalado": 0.026962590426555355,
-      "erroAbsolutoMedio": 0.0030962261783678575,
-      "beneficioLiquido": 2.4965635738831615,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 0.829071813672018,
+      "auc": 0.8011231077592633,
+      "aucEstrato": 0.6844924503708841,
+      "brierEscalado": 0.02555085985408534,
+      "erroAbsolutoMedio": 0.0025453840305722317,
+      "beneficioLiquido": 2.403436426116838,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 0.8165670561193193,
-      "auc": 0.7086194080888008,
-      "aucEstrato": 0.6349746245926852,
-      "brierEscalado": 0.02382485216792063,
-      "erroAbsolutoMedio": 0.006676728573838779,
-      "beneficioLiquido": 1.3648148148148147,
-      "beneficioTratarTodos": -71.42592592592595
+      "previstoObservado": 0.8561115868407653,
+      "auc": 0.706590180219067,
+      "aucEstrato": 0.6295606597680917,
+      "brierEscalado": 0.02340179488699501,
+      "erroAbsolutoMedio": 0.005604141637158049,
+      "beneficioLiquido": 1.2333333333333336,
+      "beneficioTratarTodos": -71.24074074074075
      }
     },
     "Emulador tipo FRAX sem DMO": {
      "quadril": {
-      "previstoObservado": 0.8521977936513899,
-      "auc": 0.7754865460762098,
-      "aucEstrato": 0.5988410415768375,
-      "brierEscalado": 0.014940606294176706,
-      "erroAbsolutoMedio": 0.0063641715206182335,
-      "beneficioLiquido": 1.508591065292096,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 0.8547961992616039,
+      "auc": 0.7715645232807704,
+      "aucEstrato": 0.5977686231631947,
+      "brierEscalado": 0.014725290934023416,
+      "erroAbsolutoMedio": 0.005931517094421334,
+      "beneficioLiquido": 1.5415807560137453,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 0.8679699778327655,
-      "auc": 0.6707299307815185,
-      "aucEstrato": 0.5574381545038525,
-      "brierEscalado": 0.01390628943010741,
-      "erroAbsolutoMedio": 0.011763551709260923,
-      "beneficioLiquido": -0.009259259259259203,
-      "beneficioTratarTodos": -71.42592592592595
+      "previstoObservado": 0.8714174751446442,
+      "auc": 0.6721851573626348,
+      "aucEstrato": 0.5577679761394493,
+      "brierEscalado": 0.014380596319776728,
+      "erroAbsolutoMedio": 0.011078330839548662,
+      "beneficioLiquido": 0.0037037037037036813,
+      "beneficioTratarTodos": -71.24074074074075
      }
     },
     "Garvan com DMO": {
      "quadril": {
-      "previstoObservado": 2.905253931727975,
-      "auc": 0.7848760300504828,
-      "aucEstrato": 0.6789332205530975,
-      "brierEscalado": -0.31402677634912,
-      "erroAbsolutoMedio": 0.024374783758649328,
-      "beneficioLiquido": 0.9872852233676968,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 2.7375741316995024,
+      "auc": 0.7778159208365159,
+      "aucEstrato": 0.6728616258407094,
+      "brierEscalado": -0.26482906510380166,
+      "erroAbsolutoMedio": 0.0227419868016706,
+      "beneficioLiquido": 1.1556701030927836,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 3.6744045293800838,
-      "auc": 0.6854528403420115,
-      "aucEstrato": 0.6248656402301859,
-      "brierEscalado": -0.49466655393581904,
-      "erroAbsolutoMedio": 0.09327868625893061,
-      "beneficioLiquido": -22.257407407407413,
-      "beneficioTratarTodos": -71.42592592592595
+      "previstoObservado": 3.5960477472445,
+      "auc": 0.6831581710361071,
+      "aucEstrato": 0.6176426911357566,
+      "brierEscalado": -0.4781267973137753,
+      "erroAbsolutoMedio": 0.09185741489784031,
+      "beneficioLiquido": -22.327777777777783,
+      "beneficioTratarTodos": -71.24074074074075
      }
     },
     "QFracture-2012": {
      "quadril": {
-      "previstoObservado": 1.6032406772925534,
-      "auc": 0.7621153897837795,
-      "aucEstrato": 0.5661529191515855,
-      "brierEscalado": -0.03209786618218202,
-      "erroAbsolutoMedio": 0.01223448075016537,
-      "beneficioLiquido": 1.3300687285223374,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 1.5815912946216457,
+      "auc": 0.7607093305033809,
+      "aucEstrato": 0.5741903773687947,
+      "brierEscalado": -0.028739456106540606,
+      "erroAbsolutoMedio": 0.011647485428906321,
+      "beneficioLiquido": 1.4331615120274912,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 1.2655333076977486,
-      "auc": 0.6529281395355571,
-      "aucEstrato": 0.5337813639469676,
-      "brierEscalado": -0.014189596170048446,
-      "erroAbsolutoMedio": 0.021507016514726852,
-      "beneficioLiquido": -1.9129629629629634,
-      "beneficioTratarTodos": -71.42592592592595
+      "previstoObservado": 1.247416886105177,
+      "auc": 0.6549314293384286,
+      "aucEstrato": 0.535765099174194,
+      "brierEscalado": -0.012489531900548911,
+      "erroAbsolutoMedio": 0.020659316360065898,
+      "beneficioLiquido": -1.8203703703703715,
+      "beneficioTratarTodos": -71.24074074074075
      }
     },
     "Só idade e sexo": {
      "quadril": {
-      "previstoObservado": 1.029375894721944,
-      "auc": 0.7685583140805567,
-      "aucEstrato": 0.5481376914614172,
-      "brierEscalado": 0.014568873294797724,
-      "erroAbsolutoMedio": 0.007357832109193004,
-      "beneficioLiquido": 1.5580756013745707,
-      "beneficioTratarTodos": -17.508591065292098
+      "previstoObservado": 1.0173242724011913,
+      "auc": 0.7646804843601183,
+      "aucEstrato": 0.5456768124017318,
+      "brierEscalado": 0.014409320654121704,
+      "erroAbsolutoMedio": 0.006857180745185724,
+      "beneficioLiquido": 1.6173539518900335,
+      "beneficioTratarTodos": -17.216494845360828
      },
      "maior": {
-      "previstoObservado": 1.0260018636688921,
-      "auc": 0.6668966386794751,
-      "aucEstrato": 0.5272783275573535,
-      "brierEscalado": 0.014424597106911907,
-      "erroAbsolutoMedio": 0.013294355502595228,
+      "previstoObservado": 1.012297908011398,
+      "auc": 0.6680695952504272,
+      "aucEstrato": 0.5265482265570874,
+      "brierEscalado": 0.01465047652706608,
+      "erroAbsolutoMedio": 0.012451024089851265,
       "beneficioLiquido": 0,
-      "beneficioTratarTodos": -71.42592592592595
+      "beneficioTratarTodos": -71.24074074074075
      }
     }
    }

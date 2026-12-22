@@ -68,7 +68,7 @@ function curvaSIH(s) {
       let i = 0; while (x > meios[i + 1]) i++;
       return Math.exp(nos[i] + (nos[i + 1] - nos[i]) * (x - meios[i]) / 5);
     }
-    const s0 = (nos[7] - nos[6]) / 5, d = x - 77.5;
+    const s0 = (nos[7] - nos[6]) / 5, d = Math.min(x, 95.5) - 77.5; // platô após os 95 anos (sem dados), já dentro do fechamento
     const dPico = k < 0 ? -s0 / (2 * k) : Infinity; // não deixa a curva cair
     const de = Math.min(d, dPico);
     return Math.exp(nos[7] + s0 * de + k * de * de);
@@ -95,7 +95,6 @@ function curvaBRAVOS(s, sih) {
     xs.push(i === 8 ? 93 : 52.5 + 5 * i); ys.push(Math.log(taxa)); ws.push(eventos); brutas.push(taxa);
   }
   const f = regressaoPonderada(xs, ys, ws, 2);
-  let pico = -Infinity;
   const base50 = Math.exp(f(50));
   const curva = x => x < 50 ? base50 * sih(x) / sih(50) : Math.exp(f(x)); // abaixo de 50 anos: forma do SIH
   return { curva, brutas };
@@ -114,11 +113,11 @@ const saida = { M: {}, H: {} }, relatorio = [];
 for (const s of ['M', 'H']) {
   const sih = curvaSIH(s), brav = curvaBRAVOS(s, sih.curva), rz = razaoMOF(s);
   const a = { sih: [], bravos: [], consenso: [], logDP: [], razaoMOF: [] };
-  let mB = 0, mS = 0;
+  let mB = 0;
   for (let x = IDADE_MIN; x <= IDADE_MAX; x++) {
-    const xe = Math.min(x, 95); // platô após os 95 anos (sem dados)
+    const xe = Math.min(x, 95); // platô após os 95 anos
     const vS = sih.curva(xe + 0.5); let vB = brav.curva(xe + 0.5);
-    mB = Math.max(mB, vB); mS = Math.max(mS, vS); // não decrescente
+    mB = Math.max(mB, vB); // não decrescente
     if (x >= 60) vB = mB;
     a.sih.push(+(vS / 1e5).toPrecision(5)); a.bravos.push(+(vB / 1e5).toPrecision(5));
     a.consenso.push(+(Math.sqrt(vS * vB) / 1e5).toPrecision(5));

@@ -73,13 +73,13 @@
       <h2>Densitometria (opcional)</h2>
       <div class="campos">
         <label><span class="t">T-score do colo femoral</span>referência NHANES III, mulher branca 20–29 a<input id="tColo" type="number" min="-6" max="4" step="0.1" placeholder="sem densitometria"></label>
-        <label><span class="t">T-score da coluna lombar</span>ajusta só fraturas não-quadril<input id="tColuna" type="number" min="-7" max="5" step="0.1" placeholder="opcional"></label>
+        <label><span class="t">T-score da coluna lombar</span>exige o do colo; ajusta só fraturas não-quadril<input id="tColuna" type="number" min="-7" max="5" step="0.1" placeholder="opcional"></label>
       </div>
       <details><summary>Opções avançadas</summary>
         <div class="campos" style="margin-top:8px">
           <label><span class="t">Incidência de base (quadril)</span><select id="fonte"><option value="consenso">Consenso (média geométrica) — padrão</option><option value="bravos">BRAVOS 2010–12 (a mesma do FRAX 2023)</option><option value="sih">SIH/SUS 2022 (nacional, mais recente)</option></select></label>
         </div>
-        <p class="pequeno">As duas fontes brasileiras divergem em 20% a 60%; o intervalo de incerteza do resultado incorpora essa divergência quando se usa o consenso.</p>
+        <p class="pequeno">As duas fontes brasileiras divergem em 20% a 60%; o intervalo de incerteza incorpora essa divergência quando se usa o consenso. Com uma só fonte, o intervalo fica mais estreito e não reflete a divergência.</p>
       </details>
     </div>
   </section>
@@ -91,7 +91,8 @@
         <div class="maior"><div>Fratura maior</div><div class="num" id="pMaior">–</div><div class="ic" id="icMaior"></div><div class="barra"><i id="bMaior"></i><b id="mMaior"></b></div><div class="pequeno" id="cMaior"></div></div>
         <div class="quadril"><div>Fratura de quadril</div><div class="num" id="pQuadril">–</div><div class="ic" id="icQuadril"></div><div class="barra"><i id="bQuadril"></i><b id="mQuadril"></b></div><div class="pequeno" id="cQuadril"></div></div>
       </div>
-      <p class="pequeno">Fratura maior: quadril, coluna (clínica), antebraço distal ou úmero proximal. O traço vertical marca a média de pessoas do mesmo sexo e idade. O intervalo é de incerteza de 95% e reflete a imprecisão das razões de risco publicadas e a divergência entre as fontes de incidência; <strong>não</strong> inclui o erro de estrutura do modelo.</p>
+      <p class="pequeno">Fratura maior: quadril, coluna (clínica), antebraço distal ou úmero proximal. O traço vertical marca uma pessoa de risco médio do mesmo sexo e idade. O intervalo é de incerteza de 95% e reflete a imprecisão das razões de risco publicadas e a divergência entre as fontes de incidência; <strong>não</strong> inclui o erro de estrutura do modelo.</p>
+      <div id="avisos" class="aviso" role="status" hidden></div>
       <p id="modo" class="pequeno"></p>
     </div>
     <div class="cartao">
@@ -99,12 +100,13 @@
       <table>
         <tr><td>Probabilidade de morrer em 10 anos (risco competitivo)</td><td class="n" id="pMorte"></td></tr>
         <tr><td>Limiar de intervenção pelo método NOGG, recalculado neste modelo<br><span class="pequeno">fratura maior de mulher da mesma idade, IMC 25, com fratura prévia</span></td><td class="n" id="lInt"></td></tr>
-        <tr><td>Faixa em que a densitometria mais muda a conduta (método NOGG)</td><td class="n" id="lAval"></td></tr>
+        <tr id="linhaAval"><td>Faixa em que a densitometria mais muda a conduta (método NOGG)</td><td class="n" id="lAval"></td></tr>
       </table>
       <p class="pequeno">Os limiares publicados para o Brasil foram derivados com o FRAX e não devem ser aplicados diretamente a este modelo, pois as probabilidades diferem. Os valores acima reaplicam a mesma lógica aqui e também carecem de validação.</p>
-      <details><summary>Como cada informação alterou a taxa de fratura</summary>
+      <details><summary>Efeito combinado das informações do paciente</summary>
         <table><tr><th></th><th class="n">Quadril</th><th class="n">Não-quadril</th><th class="n">Morte</th></tr>
         <tr><td>Razão de taxas em relação à média do mesmo sexo e idade</td><td class="n" id="rQ"></td><td class="n" id="rN"></td><td class="n" id="rD"></td></tr></table>
+        <p class="pequeno" id="refin"></p>
       </details>
     </div>
   </section>
@@ -130,9 +132,13 @@
   function paciente() {
     var p = { sexo: $('sexo').value, idade: num('idade') }, peso = num('peso'), alt = num('altura');
     if (peso && alt) { p.imc = peso / Math.pow(alt / 100, 2); $('imcTexto').textContent = 'IMC: ' + p.imc.toFixed(1).replace('.', ',') + ' kg/m²'; } else $('imcTexto').textContent = 'Sem peso e altura, o cálculo usa a distribuição de IMC da população.';
-    var f = $('fratura').value, rec = $('recente').value;
-    if (f === 'nao' && !rec) p.fraturaPrevia = false;
-    else if (f !== '' || rec) { p.fraturaPrevia = { numero: /^\d$/.test(f) ? Number(f) : undefined }; if (rec) { p.fraturaPrevia.recente = true; p.fraturaPrevia.sitio = rec; } }
+    // campos dependentes: recência só existe com fratura prévia; coluna só é usada com o colo femoral
+    var f = $('fratura').value, comFratura = f !== '' && f !== 'nao';
+    $('recente').disabled = !comFratura; if (!comFratura) $('recente').value = '';
+    var semColo = $('tColo').value === ''; $('tColuna').disabled = semColo; if (semColo) $('tColuna').value = '';
+    var rec = $('recente').value;
+    if (f === 'nao') p.fraturaPrevia = false;
+    else if (comFratura) { p.fraturaPrevia = { numero: /^\d$/.test(f) ? Number(f) : undefined }; if (rec) { p.fraturaPrevia.recente = true; p.fraturaPrevia.sitio = rec; } }
     ['parental', 'tabagismo', 'alcool', 'artriteReumatoide'].forEach(function (k) { p[k] = tri(k); });
     if ($('glicocorticoide').value) p.glicocorticoide = $('glicocorticoide').value;
     if ($('diabetes').value) p.diabetes = $('diabetes').value;
@@ -144,15 +150,23 @@
   function atualizar() {
     var p = paciente(), fonte = $('fonte').value, r;
     try { r = M.calcular(p, { fonte: fonte, simulacoes: 300 }); }
-    catch (e) { $('erro').hidden = false; $('erro').textContent = 'Não foi possível calcular: ' + e.message + '.'; $('res').style.opacity = .3; return; }
+    catch (e) { $('erro').hidden = false; $('erro').textContent = 'Não foi possível calcular: ' + e.message + '.'; $('res').style.opacity = .3; 
+      // nenhum número do cálculo anterior pode continuar na tela
+      ['pMaior', 'pQuadril', 'pMorte', 'lInt', 'lAval', 'rQ', 'rN', 'rD'].forEach(function (id) { $(id).textContent = '–'; });
+      ['icMaior', 'icQuadril', 'cMaior', 'cQuadril', 'modo', 'refin'].forEach(function (id) { $(id).textContent = ''; });
+      ['bMaior', 'bQuadril'].forEach(function (id) { $(id).style.width = '0'; }); $('avisos').hidden = true; return; }
     $('erro').hidden = true; $('res').style.opacity = 1;
     $('pMaior').textContent = pct(r.maior); $('pQuadril').textContent = pct(r.quadril);
     $('icMaior').textContent = 'incerteza: ' + pct(r.intervalo.maior[0]) + ' a ' + pct(r.intervalo.maior[1]);
     $('icQuadril').textContent = 'incerteza: ' + pct(r.intervalo.quadril[0]) + ' a ' + pct(r.intervalo.quadril[1]);
     barra('bMaior', 'mMaior', r.maior, r.mediaPopulacional.maior); barra('bQuadril', 'mQuadril', r.quadril, r.mediaPopulacional.quadril);
-    function comp(v, m) { var q = v / m; return 'Média do mesmo sexo e idade: ' + pct(m) + ' (' + (q >= 1 ? q.toFixed(1).replace('.', ',') + ' vez(es) a média' : pct(q).replace('%', '') + '% da média') + ')'; }
+    function comp(v, m) { var q = v / m; return 'Risco médio do mesmo sexo e idade: ' + pct(m) + ' (' + (q >= 1 ? q.toFixed(1).replace('.', ',') + ' vez(es) esse valor' : (100 * q).toFixed(0) + '% desse valor') + ')'; }
     $('cMaior').textContent = comp(r.maior, r.mediaPopulacional.maior); $('cQuadril').textContent = comp(r.quadril, r.mediaPopulacional.quadril);
     $('modo').textContent = r.comDMO ? 'Cálculo com densitometria (T-score do colo femoral).' : 'Cálculo sem densitometria.';
+    $('avisos').hidden = !r.avisos.length; $('avisos').textContent = r.avisos.join(' ');
+    var rf = r.refinamentos, x2 = function (v) { return '× ' + v.toFixed(2).replace('.', ','); };
+    $('refin').textContent = rf.quadril === 1 && rf.maior === 1 ? '' : 'Ajuste aplicado depois, diretamente à probabilidade (número e recência de fraturas, dose de corticoide): quadril ' + x2(rf.quadril) + '; fratura maior ' + x2(rf.maior) + '.';
+    $('linhaAval').hidden = r.comDMO;
     $('pMorte').textContent = pct(r.morte);
     var L = M.limiares(p.idade, { fonte: fonte });
     $('lInt').textContent = pct(L.intervencao); $('lAval').textContent = pct(L.avaliacaoInferior) + ' a ' + pct(L.avaliacaoSuperior);

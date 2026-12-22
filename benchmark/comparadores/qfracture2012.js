@@ -20,6 +20,7 @@
  * QFracture é marca registrada da ClinRisk Ltd. O algoritmo foi derivado e calibrado na população do Reino Unido.
  */
 const PAR = require('./qfracture_parametros.json');
+const AVISO = '"The initial version of this file, to be found at http://svn.clinrisk.co.uk/qfracture, faithfully implements QFracture-2012. We have released this code under the GNU Lesser General Public License to enable others to implement the algorithm faithfully. However, the nature of the GNU Lesser General Public License is such that we cannot prevent, for example, someone altering the coefficients. We stress, therefore, that it is the responsibility of the end user to check that the source that they receive produces the same results as the original code. Inaccurate implementations of risk scores can lead to wrong patients being given the wrong treatment."';
 const TR = { // transformações de idade (dage = idade/10) e IMC (dbmi = IMC/10), como no código C
   '2012_osteo_F': (a, b) => ({ age_1: a * a, age_2: a * a * a, bmi_1: 1 / b }),
   '2012_osteo_M': (a, b) => ({ age_1: Math.sqrt(a), age_2: a, bmi_1: 1 / b, bmi_2: Math.pow(b, -0.5) }),
@@ -44,4 +45,4 @@ function qfracture(p, anos) {
   const s = p.sexo === 'M' ? 'F' : 'M';
   return { quadril: escore('2012_hip_' + s, e, anos || 10), maior: escore('2012_osteo_' + s, e, anos || 10) };
 }
-module.exports = { qfracture };
+module.exports = { qfracture, AVISO };
