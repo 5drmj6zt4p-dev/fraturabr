@@ -176,6 +176,12 @@
     colunaLombar: { N: 1.12, ep: 0.027 }, // por unidade de T-score em que a coluna está abaixo do colo; só fraturas não-quadril
 
     incertezaFonteUnica: 0.10, // julgamento: erro (em log) da incidência quando se escolhe uma só fonte (amostragem do BRAVOS; cobertura do SIH)
+    // Julgamento deste modelo: erro-padrão (log) das razões de mortalidade. Os IC publicados são mais estreitos, mas não
+    // incluem a transposição para o Brasil; no diabetes, 0,30 abrange a distância entre 1,80 (ERFC) e 3,1 (México).
+    incertezaMorte: { padrao: 0.15, diabetes: 0.30, imc: 0.25, dmo: 0.05 },
+    // Versão conservadora, fixada antes de qualquer dado de coorte: razões de fratura elevadas a 0,8 (efeitos 20% menores
+    // em escala log). Valor de julgamento, não estimado; ver docs/METODOS.md, seção 4.4.
+    encolhimentoConservador: 0.8,
     incertezaRazaoMOF: 0.20 // em escala log, sobre (razão - 1): divergência entre Islândia e Malmö
   };
 

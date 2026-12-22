@@ -20,6 +20,8 @@
  *
  * Métricas no horizonte t (TRIPOD+AI; riscos competitivos):
  *   O/E  = incidência cumulativa observada (Aalen-Johansen) / média das probabilidades previstas;
+ *   inclinação de calibração = coeficiente de logit(previsto) em regressão logística do evento até t, com intercepto e
+ *          pesos IPCW (1 = ideal; < 1 = efeitos exagerados, previsões extremas demais; > 1 = efeitos fracos);
  *   AUC(t) e Brier(t) ponderados pelo inverso da probabilidade de censura (IPCW); IC95% por bootstrap.
  * O FRAX só fornece 10 anos. Para t < 10 sua probabilidade é multiplicada por P_pop(t)/P_pop(10), a fração do risco
  * de 10 anos que ocorre até t em pessoa de mesmo sexo e idade nas taxas brasileiras (supor taxa constante
@@ -102,6 +104,21 @@ function pesosIPCW(tempo, evento, t) {
   const G = censuraKM(tempo, evento), gt = G(t);
   return tempo.map((x, i) => x <= t && evento[i] !== 0 ? 1 / G(x) : x >= t ? 1 / gt : 0);
 }
+/** Inclinação de calibração: regressão logística ponderada y ~ a + b·logit(p), por Newton-Raphson. NaN se não estimável. */
+function inclinacaoCalibracao(pred, y, w) {
+  const x = pred.map(p => { const q = Math.min(1 - 1e-9, Math.max(1e-9, p)); return Math.log(q / (1 - q)); }), N = x.length;
+  let sw = 0, sx = 0, sy = 0; for (let i = 0; i < N; i++) { sw += w[i]; sx += w[i] * x[i]; sy += w[i] * y[i]; }
+  if (!(sy > 0 && sy < sw)) return NaN;
+  const mx = sx / sw; let a = Math.log(sy / (sw - sy)), b = 0;
+  for (let it = 0; it < 50; it++) {
+    let g0 = 0, g1 = 0, h00 = 0, h01 = 0, h11 = 0;
+    for (let i = 0; i < N; i++) { if (!w[i]) continue; const d = x[i] - mx, m = 1 / (1 + Math.exp(-a - b * d)), v = w[i] * m * (1 - m), r = w[i] * (y[i] - m); g0 += r; g1 += r * d; h00 += v; h01 += v * d; h11 += v * d * d; }
+    const det = h00 * h11 - h01 * h01; if (!(det > 1e-12)) return NaN;
+    const da = (h11 * g0 - h01 * g1) / det, db = (h00 * g1 - h01 * g0) / det; a += Math.max(-2, Math.min(2, da)); b += Math.max(-2, Math.min(2, db));
+    if (Math.abs(da) + Math.abs(db) < 1e-8) return b;
+  }
+  return NaN;
+}
 /** ordem (opcional): escore usado só para a AUC, quando a probabilidade passou por conversão de horizonte. */
 function metricas(pred, tempo, evento, interesse, t, ordem) {
   ordem = ordem || pred;
@@ -111,20 +128,20 @@ function metricas(pred, tempo, evento, interesse, t, ordem) {
   // AUC ponderada: casos (evento de interesse até t) contra os demais com situação conhecida em t
   const idx = pred.map((p, i) => i).filter(i => w[i] > 0).sort((a, c) => ordem[a] - ordem[c]); let acW0 = 0, num = 0, W1 = 0, W0 = 0;
   for (let i = 0; i < idx.length;) { let j = i, w0 = 0, w1 = 0; while (j < idx.length && ordem[idx[j]] === ordem[idx[i]]) { if (y[idx[j]]) w1 += w[idx[j]]; else w0 += w[idx[j]]; j++; } num += w1 * (acW0 + w0 / 2); acW0 += w0; W1 += w1; W0 += w0; i = j; }
-  return { eventos: evento.filter((e, i) => interesse(e) && tempo[i] <= t).length, observado: obs, esperado: esp, OE: obs / esp, auc: num / (W1 * W0), brier: brier / sw };
+  return { eventos: evento.filter((e, i) => interesse(e) && tempo[i] <= t).length, observado: obs, esperado: esp, OE: obs / esp, auc: num / (W1 * W0), brier: brier / sw, inclinacao: inclinacaoCalibracao(pred, y, w) };
 }
 function avaliar(preds, tempo, evento, interesse, t, B, rng, ordens) {
   ordens = ordens || {};
   const ponto = {}; Object.keys(preds).forEach(k => { ponto[k] = metricas(preds[k], tempo, evento, interesse, t, ordens[k]); });
-  const boot = {}; Object.keys(preds).forEach(k => { boot[k] = { OE: [], auc: [], brier: [] }; }); const dif = {};
+  const boot = {}; Object.keys(preds).forEach(k => { boot[k] = { OE: [], auc: [], brier: [], inclinacao: [] }; }); const dif = {};
   const N = tempo.length, nomes = Object.keys(preds);
   for (let r = 0; r < B; r++) {
     const ids = Array.from({ length: N }, () => Math.floor(rng.uniforme() * N)), tt = ids.map(i => tempo[i]), ee = ids.map(i => evento[i]), m = {};
-    nomes.forEach(k => { m[k] = metricas(ids.map(i => preds[k][i]), tt, ee, interesse, t, ordens[k] && ids.map(i => ordens[k][i])); ['OE', 'auc', 'brier'].forEach(q => boot[k][q].push(m[k][q])); });
+    nomes.forEach(k => { m[k] = metricas(ids.map(i => preds[k][i]), tt, ee, interesse, t, ordens[k] && ids.map(i => ordens[k][i])); ['OE', 'auc', 'brier', 'inclinacao'].forEach(q => boot[k][q].push(m[k][q])); });
     nomes.slice(1).forEach(k => { (dif[k] = dif[k] || []).push(m[nomes[0]].auc - m[k].auc); });
   }
   const ic = a => { const v = a.filter(isFinite); return v.length ? [motor.quantil(v, 0.025), motor.quantil(v, 0.975)] : [NaN, NaN]; };
-  nomes.forEach(k => { ponto[k].icOE = ic(boot[k].OE); ponto[k].icAuc = ic(boot[k].auc); ponto[k].icBrier = ic(boot[k].brier); });
+  nomes.forEach(k => { ponto[k].icOE = ic(boot[k].OE); ponto[k].icAuc = ic(boot[k].auc); ponto[k].icBrier = ic(boot[k].brier); ponto[k].icInclinacao = ic(boot[k].inclinacao); });
   nomes.slice(1).forEach(k => { ponto[k].difAucVsPrimeiro = [ponto[nomes[0]].auc - ponto[k].auc].concat(ic(dif[k])); });
   return ponto;
 }
@@ -146,6 +163,7 @@ function executar(registros, t, B) {
     if (nFrax && nFrax < validos.length) notas.push(d + ': ' + col + ' ausente em ' + (validos.length - nFrax) + ' participante(s); o FRAX não foi comparado, para que todas as calculadoras sejam avaliadas nas mesmas pessoas.');
     if (!tempo.some(x => x >= t)) notas.push(d + ': ninguém foi seguido até ' + t + ' anos; escolha um horizonte menor.');
     if (temT) preds['FraturaBR (com DMO quando disponível)'] = pacs.map(p => modelo.probabilidades(p, { horizonte: t }, null)[k]);
+    preds['FraturaBR conservador (efeitos 20% menores)'] = pacs.map(p => modelo.conservador(p, { horizonte: t })[k]);
     preds['FraturaBR sem DMO'] = pacs.map(p => modelo.probabilidades(semDMO(p), { horizonte: t }, null)[k]);
     preds['FraturaBR sem DMO, base BRAVOS'] = pacs.map(p => modelo.probabilidades(semDMO(p), { horizonte: t, fonte: 'bravos' }, null)[k]);
     preds['FraturaBR sem DMO, base SIH'] = pacs.map(p => modelo.probabilidades(semDMO(p), { horizonte: t, fonte: 'sih' }, null)[k]);
@@ -166,15 +184,15 @@ function relatorio(resultado, t) {
   for (const d of Object.keys(res)) {
     const r = res[d], um = Object.values(r)[0];
     L.push('## ' + d, '', 'Eventos até o horizonte: ' + um.eventos + '. Incidência cumulativa observada (Aalen-Johansen): ' + f(100 * um.observado) + '%.', '');
-    L.push('| Calculadora | Previsto médio (%) | O/E (IC95%) | AUC (IC95%) | Brier ×1000 | Diferença de AUC em relação à 1ª linha (IC95%) |', '|---|---|---|---|---|---|');
-    for (const k of Object.keys(r)) { const m = r[k]; L.push('| ' + [k, f(100 * m.esperado), f(m.OE) + ' (' + f(m.icOE[0]) + ' a ' + f(m.icOE[1]) + ')', f(m.auc, 3) + ' (' + f(m.icAuc[0], 3) + ' a ' + f(m.icAuc[1], 3) + ')', f(1000 * m.brier, 1), m.difAucVsPrimeiro ? f(m.difAucVsPrimeiro[0], 3) + ' (' + f(m.difAucVsPrimeiro[1], 3) + ' a ' + f(m.difAucVsPrimeiro[2], 3) + ')' : '—'].join(' | ') + ' |'); }
+    L.push('| Calculadora | Previsto médio (%) | O/E (IC95%) | Inclinação de calibração (IC95%) | AUC (IC95%) | Brier ×1000 | Diferença de AUC em relação à 1ª linha (IC95%) |', '|---|---|---|---|---|---|---|');
+    for (const k of Object.keys(r)) { const m = r[k]; L.push('| ' + [k, f(100 * m.esperado), f(m.OE) + ' (' + f(m.icOE[0]) + ' a ' + f(m.icOE[1]) + ')', f(m.inclinacao) + ' (' + f(m.icInclinacao[0]) + ' a ' + f(m.icInclinacao[1]) + ')', f(m.auc, 3) + ' (' + f(m.icAuc[0], 3) + ' a ' + f(m.icAuc[1], 3) + ')', f(1000 * m.brier, 1), m.difAucVsPrimeiro ? f(m.difAucVsPrimeiro[0], 3) + ' (' + f(m.difAucVsPrimeiro[1], 3) + ' a ' + f(m.difAucVsPrimeiro[2], 3) + ')' : '—'].join(' | ') + ' |'); }
     L.push('');
     if (um.eventos < 100) L.push('**Atenção:** menos de 100 eventos. As recomendações metodológicas pedem ao menos 100 (idealmente 200) para validar um modelo; os intervalos acima são largos e uma diferença entre calculadoras só é interpretável se o IC da diferença excluir zero.', '');
   }
-  L.push('O/E acima de 1 significa que a calculadora subestima o risco. Para t < 10 anos, a probabilidade do FRAX foi multiplicada pela fração do risco de 10 anos que ocorre até t em pessoa de mesmo sexo e idade nas taxas brasileiras; a AUC do FRAX usa o valor original.');
+  L.push('O/E acima de 1 significa que a calculadora subestima o risco. Inclinação de calibração abaixo de 1 significa efeitos exagerados (risco alto demais em quem tem muitos fatores e baixo demais em quem tem poucos); acima de 1, o contrário. Para t < 10 anos, a probabilidade do FRAX foi multiplicada pela fração do risco de 10 anos que ocorre até t em pessoa de mesmo sexo e idade nas taxas brasileiras; a AUC do FRAX usa o valor original.');
   return L.join('\n');
 }
-module.exports = { executar, relatorio, metricas, aalenJohansen, censuraKM, pesosIPCW, codificacaoSexo, preparar, lerCSV };
+module.exports = { inclinacaoCalibracao, executar, relatorio, metricas, aalenJohansen, censuraKM, pesosIPCW, codificacaoSexo, preparar, lerCSV };
 if (require.main === module) {
   const arq = process.argv[2]; if (!arq) { console.error('Uso: node validacao/validar_coorte.js dados.csv [horizonte] [reamostragens]'); process.exit(1); }
   const t = Number(process.argv[3]) || 3, B = Number(process.argv[4]) || 300, reg = lerCSV(arq);

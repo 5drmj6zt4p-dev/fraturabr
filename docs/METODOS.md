@@ -1,6 +1,6 @@
 # FraturaBR — métodos, provas e limitações
 
-Versão do modelo: 0.2.0. Este documento descreve o que a ferramenta calcula, de onde vem cada número, o que está matematicamente provado, o que foi verificado por computador e o que continua sem prova.
+Versão do modelo: 0.3.0. Este documento descreve o que a ferramenta calcula, de onde vem cada número, o que está matematicamente provado, o que foi verificado por computador e o que continua sem prova.
 
 ## 1. O que está e o que não está demonstrado
 
@@ -127,6 +127,11 @@ PNS 2019, ELSI-Brasil, BRAZOS, SPAH e Vigitel (tabagismo, IMC, diabetes, quedas,
 
 A distribuição do T-score na população brasileira está ancorada no SPAH (São Paulo, ≥65 anos) com inclinações por idade de estudos brasileiros de referência; não existe amostra nacional de DMO. É a prevalência mais frágil do modelo (seção 9, item 4).
 
+### 4.4 Versão conservadora
+Se os efeitos publicados forem mais fracos no Brasil, o modelo principal exagera o risco de quem soma muitos fatores. A versão conservadora eleva todas as razões de **fratura** (fatores, DMO, coluna–colo e refinamentos) a 0,8, ou seja, efeitos 20% menores em escala log; as razões de morte não mudam. Os normalizadores `E_jk` são recalculados com as razões reduzidas, de modo que o Teorema 1 continua valendo (verificado nos testes) e só muda a dispersão do risco em torno da média.
+
+O valor 0,8 é **julgamento, não estimativa**, fixado antes de qualquer dado de coorte. Na simulação ele custa pouco se os efeitos publicados valerem (Brier escalado do quadril 0,033 contra 0,034, cenário 1) e ajuda se forem 40% mais fracos, com fatores correlacionados e fragilidade não medida (0,018 contra 0,008, cenário 4). Os cenários foram criados por nós e não dizem qual situação é a brasileira. O resultado principal da calculadora continua a usar os efeitos publicados; a versão conservadora aparece no aviso exibido a partir de três fatores somados (limite também de julgamento) e na validação externa, como análise secundária pré-especificada.
+
 ## 5. Incerteza
 
 Cada resultado traz um intervalo de 95% obtido por 300 simulações em que se sorteiam, simultaneamente:
@@ -134,9 +139,10 @@ Cada resultado traz um intervalo de 95% obtido por 300 simulações em que se so
 - o logaritmo de cada razão de taxa de fratura (normal, erro-padrão derivado do IC publicado); no IMC, `ln(razão) × (1 + 0,15 z)`, comum às categorias;
 - a incidência de base: no consenso, a meia distância entre as duas fontes; com uma só fonte, 10% em escala logarítmica (julgamento deste modelo);
 - a razão fratura maior/quadril (20% em escala logarítmica sobre razão − 1);
+- as razões de mortalidade: erro-padrão de 0,15 em escala log (0,30 no diabetes; 0,05 por DP de DMO; no IMC, `ln(razão) × (1 + 0,25 z)`). É julgamento deste modelo, mais largo que os IC publicados, para incluir a transposição para o Brasil;
 - a média do T-score na população, com erro-padrão de 0,15 DP (julgamento deste modelo, pela extrapolação do SPAH para o Brasil).
 
-**Não entram** no intervalo: as razões de mortalidade, a dose de glicocorticoide (a fonte não publica IC), o DP do T-score, os deslocamentos `δ` e as prevalências. O intervalo mede a imprecisão dos **insumos** listados; não mede o erro de **estrutura** (multiplicatividade, independência, transportabilidade dos efeitos para o Brasil). O intervalo verdadeiro é mais largo.
+**Não entram** no intervalo: a dose de glicocorticoide (a fonte não publica IC), o DP do T-score, os deslocamentos `δ` e as prevalências. O intervalo mede a imprecisão dos **insumos** listados; não mede o erro de **estrutura** (multiplicatividade, independência, transportabilidade dos efeitos para o Brasil). O intervalo verdadeiro é mais largo.
 
 ## 6. Resultados matemáticos
 
@@ -189,7 +195,7 @@ Consequência prática: "não sei" é tratado como "média das pessoas com os me
 
 ## 7. Verificação por software
 
-`node --test "testes/*.test.js"` (Node.js 22 ou superior) — 30 testes: integrador (forma fechada, convergência, microssimulação, monotonicidade); Teorema 1 com e sem DMO, também 5 e 9,5 anos após a avaliação; Teorema 2 com DMO contra uma conta independente; T-score sintético com a média e o DP publicados; coerência entre probabilidades e com a morte; monotonicidade da probabilidade para sete fatores e das **taxas** para todos, inclusive artrite reumatoide e diabetes; fratura recente e razões publicadas; coerência de cada fator com e sem DMO; validação de entrada, avisos e intervalo de incerteza; e estatística da validação externa (censura com empates, identidade exata entre a ponderação pela censura e Aalen–Johansen, códigos de sexo, exclusão de linhas).
+`node --test "testes/*.test.js"` (Node.js 22 ou superior) — 33 testes: calibração da versão conservadora e inclinação de calibração; integrador (forma fechada, convergência, microssimulação, monotonicidade); Teorema 1 com e sem DMO, também 5 e 9,5 anos após a avaliação; Teorema 2 com DMO contra uma conta independente; T-score sintético com a média e o DP publicados; coerência entre probabilidades e com a morte; monotonicidade da probabilidade para sete fatores e das **taxas** para todos, inclusive artrite reumatoide e diabetes; fratura recente e razões publicadas; coerência de cada fator com e sem DMO; validação de entrada, avisos e intervalo de incerteza; e estatística da validação externa (censura com empates, identidade exata entre a ponderação pela censura e Aalen–Johansen, códigos de sexo, exclusão de linhas).
 
 Testes assim verificam o código contra as próprias premissas; não substituem dados de pacientes.
 
@@ -222,12 +228,12 @@ O benchmark aceita qualquer nova calculadora: basta acrescentar uma função em 
 3. **Fraturas não-quadril** vêm de razões islandesas e suecas; não há dado nacional.
 4. **Distribuição da DMO**: ancorada em uma coorte de São Paulo; sem amostra nacional.
 5. **Transportabilidade dos efeitos**: as razões de taxa vêm de coortes internacionais com pouca representação latino-americana; não há dados por raça/cor nem por região.
-6. **Independência e multiplicatividade** (P1–P2): os fatores coexistem (o cenário 4 do benchmark mede o impacto) e interações além da idade não foram modeladas.
+6. **Independência e multiplicatividade** (P1–P2): os fatores coexistem (o cenário 4 do benchmark mede o impacto) e interações além da idade não foram modeladas. Em perfis com muitos fatores o risco pode estar exagerado; a calculadora avisa e mostra o resultado da versão conservadora (seção 4.4).
 7. **Refinamentos** (dose, número, sítio e recência) vêm de coortes únicas; em Manitoba, parte deles não se confirmou. O piso de 1,0 na recência é decisão deste modelo.
 8. **Mortalidade**: as razões de mortalidade vêm de fontes distintas; há teto de 3 para o produto. A das quedas não varia com a idade (seção 7). A do diabetes cai com a idade (2,6 até 56 anos; 1,80 aos 68; 1,0 a partir dos 86), combinando o nível de um consórcio de países ricos com a inclinação etária da Cidade do México; não há estimativa brasileira por idade, e se a mortalidade do diabético brasileiro for próxima da mexicana (3,1 aos 60–74 anos), a probabilidade de fratura está superestimada nele. Álcool não ajusta a morte.
 9. **Não incluídos**: TBS (algoritmo oficial proprietário), comprimento do eixo do quadril, causas de osteoporose secundária além das listadas, tratamento em curso (como no FRAX, o modelo destina-se a pessoas não tratadas), menopausa precoce.
 10. **Idades**: 40 a 95 anos; abaixo de 50 anos o BRAVOS e a razão fratura maior/quadril são extrapolados (o SIH tem dados), e em homens até cerca de 55 anos a incidência hospitalar inclui trauma de alta energia (seção 3.2).
-11. **Limiares de tratamento**: os limiares brasileiros publicados foram derivados com o FRAX e não se transferem; os exibidos pela ferramenta reaplicam o método NOGG a este modelo e não foram validados nem avaliados quanto a custo-efetividade.
+11. **Limiares de tratamento**: os limiares brasileiros publicados foram derivados com o FRAX e não se transferem; os da ferramenta ficam recolhidos na tela, reaplicam o método NOGG a este modelo e não foram validados nem avaliados quanto a custo-efetividade.
 
 ## 10. Aspectos regulatórios e de uso
 

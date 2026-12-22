@@ -101,7 +101,7 @@ out('## 5. Simulação: desempenho das calculadoras em populações sintéticas 
 out('');
 out('População de ' + N + ' pessoas por cenário, 50 a 89 anos, com a estrutura etária do Brasil (IBGE 2025) e as prevalências de fatores de risco descritas em `src/dados/parametros.js`. Em cada cenário define-se uma "verdade" (taxas individuais de fratura e morte), calcula-se a probabilidade verdadeira em 10 anos de cada pessoa e sorteia-se o desfecho. **A verdade de cada cenário é sempre recalibrada para reproduzir a incidência brasileira da fonte indicada, por sexo e faixa etária.** O cenário 1 usa as premissas do próprio FraturaBR — é circular por construção e mede o teto; os demais violam essas premissas de propósito.');
 out('');
-out('Calculadoras: **FraturaBR** com e sem DMO (base consenso); **emulador tipo FRAX** = o motor do FraturaBR restrito às perguntas do FRAX e à base BRAVOS, como o FRAX 2023 (não é o FRAX, cujo algoritmo é fechado; representa "a mesma informação que o FRAX usa"); **Garvan** com DMO ("qualquer fratura" comparada à fratura maior, o que o desfavorece na calibração); **QFracture-2012**; e **só idade e sexo**.');
+out('Calculadoras: **FraturaBR** com e sem DMO (base consenso); **conservador** = o mesmo, com os efeitos de fratura 20% menores em escala log; **emulador tipo FRAX** = o motor do FraturaBR restrito às perguntas do FRAX e à base BRAVOS, como o FRAX 2023 (não é o FRAX, cujo algoritmo é fechado; representa "a mesma informação que o FRAX usa"); **Garvan** com DMO ("qualquer fratura" comparada à fratura maior, o que o desfavorece na calibração); **QFracture-2012**; e **só idade e sexo**.');
 out('');
 out('Métricas: P/O = soma das probabilidades previstas ÷ soma das verdadeiras (1,00 é o ideal); AUC global; AUC dentro de estratos de sexo e faixa de 5 anos (discriminação além da idade); Brier escalado (1 − Brier/Brier do modelo nulo; maior é melhor); erro absoluto médio da probabilidade individual, em pontos percentuais; benefício líquido por mil pessoas no limiar de 3% (quadril) e 10% (fratura maior).');
 out('');
@@ -114,6 +114,7 @@ const CENARIOS = [
 ];
 const CALC = {
   'FraturaBR com DMO': p => prob(p, { passo: 0.5 }),
+  'FraturaBR conservador com DMO': p => prob(p, { passo: 0.5, encolhimento: 0.8 }),
   'FraturaBR sem DMO': p => { const q = Object.assign({}, p); delete q.tScoreColo; return prob(q, { passo: 0.5 }); },
   'Emulador tipo FRAX com DMO': p => prob({ sexo: p.sexo, idade: p.idade, imc: p.imc, fraturaPrevia: p.fraturaPrevia, parental: p.parental, tabagismo: p.tabagismo, glicocorticoide: p.glicocorticoide, alcool: p.alcool, artriteReumatoide: p.artriteReumatoide, tScoreColo: p.tScoreColo }, { fonte: 'bravos', passo: 0.5 }),
   'Emulador tipo FRAX sem DMO': p => prob({ sexo: p.sexo, idade: p.idade, imc: p.imc, fraturaPrevia: p.fraturaPrevia, parental: p.parental, tabagismo: p.tabagismo, glicocorticoide: p.glicocorticoide, alcool: p.alcool, artriteReumatoide: p.artriteReumatoide }, { fonte: 'bravos', passo: 0.5 }),

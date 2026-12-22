@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert');
-const { aalenJohansen, metricas, censuraKM, pesosIPCW, codificacaoSexo, preparar, executar, relatorio, lerCSV } = require('../validacao/validar_coorte.js'), motor = require('../src/motor.js');
+const { aalenJohansen, metricas, censuraKM, pesosIPCW, codificacaoSexo, preparar, executar, relatorio, lerCSV } = require('../validacao/validar_coorte.js'), { inclinacaoCalibracao } = require('../validacao/validar_coorte.js'), motor = require('../src/motor.js');
 
 test('Aalen-Johansen: sem censura, é a proporção de eventos de interesse até t', () => {
   const tempo = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], evento = [1, 3, 1, 0, 2, 1, 3, 0, 1, 0].map((e, i) => i === 3 || i === 7 || i === 9 ? 3 : e);
@@ -70,4 +70,11 @@ test('planilha: colunas de quadril incoerentes são recusadas; Sim/Não aceitos 
   const arq = require('node:path').join(require('node:os').tmpdir(), 'fraturabr_teste_' + process.pid + '.csv'), fs = require('node:fs');
   fs.writeFileSync(arq, 'sexo;idade;tempo_anos;evento\nmulher;70;2,5;0\n\nmulher;20;2;0\n');
   try { const r = preparar(lerCSV(arq)); assert.strictEqual(r.excluidos[0].linha, 4); assert.strictEqual(r.validos[0].maior.tempo, 2.5); } finally { fs.unlinkSync(arq); }
+});
+
+test('inclinação de calibração: 1 com a probabilidade verdadeira; 0,5 com efeitos dobrados; 2 com efeitos pela metade', () => {
+  const rng = motor.criarRng(31), N = 60000, L = [], y = [], w = [], exp = x => 1 / (1 + Math.exp(-x));
+  for (let i = 0; i < N; i++) { const l = -2.5 + rng.normal(); L.push(l); y.push(rng.uniforme() < exp(l) ? 1 : 0); w.push(1); }
+  for (const [f, alvo] of [[1, 1], [2, 0.5], [0.5, 2]]) { const b = inclinacaoCalibracao(L.map(l => exp(-2.5 + f * (l + 2.5))), y, w); assert.ok(Math.abs(b / alvo - 1) < 0.05, f + ': ' + b); }
+  assert.ok(Number.isNaN(inclinacaoCalibracao([0.1, 0.2], [0, 0], [1, 1])));
 });

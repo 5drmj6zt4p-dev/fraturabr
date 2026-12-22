@@ -41,7 +41,7 @@ Abra `index.html` no navegador. Funciona offline, sem instalação (o Node.js 22
 
 \* Não é o FRAX (algoritmo fechado): é o mesmo motor restrito às perguntas do FRAX e à incidência do BRAVOS.
 
-Leitura honesta: (1) Garvan e QFracture, sem recalibração, superestimam o risco no Brasil em todos os cenários; (2) a escolha da incidência de base pesa mais que qualquer refinamento — se o BRAVOS estiver certo, o padrão do FraturaBR superestima em 17%; se o SIH estiver certo, quem usa o BRAVOS subestima em 26%; (3) o ganho de discriminação com os fatores extras é pequeno (cerca de 0,01 de AUC) e se inverte ligeiramente se esses fatores não tiverem efeito real (cenário 5); (4) quando os efeitos reais são mais fracos que os publicados (cenário 4), usar mais fatores piora o Brier escalado do quadril (quanto maior, melhor: 0,008, contra 0,014 do modelo com as perguntas do FRAX). O relatório traz ainda a comparação com valores publicados do FRAX e a checagem contra as coortes SPAH e Santa Maria-RS.
+Leitura honesta: (1) Garvan e QFracture, sem recalibração, superestimam o risco no Brasil em todos os cenários; (2) a escolha da incidência de base pesa mais que qualquer refinamento — se o BRAVOS estiver certo, o padrão do FraturaBR superestima em 17%; se o SIH estiver certo, quem usa o BRAVOS subestima em 26%; (3) o ganho de discriminação com os fatores extras é pequeno (cerca de 0,01 de AUC) e se inverte ligeiramente se esses fatores não tiverem efeito real (cenário 5); (4) quando os efeitos reais são mais fracos que os publicados (cenário 4), usar mais fatores piora o Brier escalado do quadril (quanto maior, melhor: 0,008, contra 0,014 do modelo com as perguntas do FRAX); a versão conservadora, com efeitos 20% menores, chega a 0,018 nesse cenário e perde pouco no cenário 1 (0,033 contra 0,034). O relatório traz ainda a comparação com valores publicados do FRAX e a checagem contra as coortes SPAH e Santa Maria-RS.
 
 ## Estrutura
 
@@ -52,7 +52,7 @@ src/modelo.js              modelo (taxas individuais, incerteza, limiares)
 src/populacao.js           população sintética brasileira
 src/dados/                 demografia, incidência e parâmetros (com as fontes)
 ferramentas/               scripts que geram os dados a partir de dados_fonte/
-testes/                    node --test "testes/*.test.js"  (30 testes; Node.js 22 ou superior)
+testes/                    node --test "testes/*.test.js"  (33 testes; Node.js 22 ou superior)
 benchmark/                 comparadores, métricas, execução e resultados
 docs/METODOS.md            métodos, provas matemáticas e limitações
 docs/REFERENCIAS.md        lista completa das fontes

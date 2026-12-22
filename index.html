@@ -91,7 +91,7 @@
         <div class="maior"><div>Fratura maior</div><div class="num" id="pMaior">–</div><div class="ic" id="icMaior"></div><div class="barra"><i id="bMaior"></i><b id="mMaior"></b></div><div class="pequeno" id="cMaior"></div></div>
         <div class="quadril"><div>Fratura de quadril</div><div class="num" id="pQuadril">–</div><div class="ic" id="icQuadril"></div><div class="barra"><i id="bQuadril"></i><b id="mQuadril"></b></div><div class="pequeno" id="cQuadril"></div></div>
       </div>
-      <p class="pequeno">Fratura maior: quadril, coluna (clínica), antebraço distal ou úmero proximal. O traço vertical marca uma pessoa de risco médio do mesmo sexo e idade. O intervalo é de incerteza de 95% e reflete a imprecisão das razões de risco publicadas e a divergência entre as fontes de incidência; <strong>não</strong> inclui o erro de estrutura do modelo.</p>
+      <p class="pequeno">Fratura maior: quadril, coluna (clínica), antebraço distal ou úmero proximal. O traço vertical marca uma pessoa de risco médio do mesmo sexo e idade. O intervalo é de incerteza de 95% e reflete a imprecisão das razões de risco publicadas (fratura e morte) e a divergência entre as fontes de incidência; <strong>não</strong> inclui o erro de estrutura do modelo.</p>
       <div id="avisos" class="aviso" role="status" hidden></div>
       <p id="modo" class="pequeno"></p>
     </div>
@@ -99,10 +99,14 @@
       <h2>Contexto para a decisão</h2>
       <table>
         <tr><td>Probabilidade de morrer em 10 anos (risco competitivo)</td><td class="n" id="pMorte"></td></tr>
+      </table>
+      <details><summary>Limiares de tratamento experimentais (não validados)</summary>
+        <p class="pequeno"><strong>Não use para decidir tratamento.</strong> Os limiares publicados para o Brasil foram derivados com o FRAX e não devem ser aplicados a este modelo, pois as probabilidades diferem. Os valores abaixo reaplicam o método britânico NOGG a este modelo; não foram validados nem avaliados quanto a custo-efetividade.</p>
+        <table>
         <tr><td>Limiar de intervenção pelo método NOGG, recalculado neste modelo<br><span class="pequeno">fratura maior de mulher da mesma idade, IMC 25, com fratura prévia</span></td><td class="n" id="lInt"></td></tr>
         <tr id="linhaAval"><td>Faixa em que a densitometria mais muda a conduta (método NOGG)</td><td class="n" id="lAval"></td></tr>
-      </table>
-      <p class="pequeno">Os limiares publicados para o Brasil foram derivados com o FRAX e não devem ser aplicados diretamente a este modelo, pois as probabilidades diferem. Os valores acima reaplicam a mesma lógica aqui e também carecem de validação.</p>
+        </table>
+      </details>
       <details><summary>Efeito combinado das informações do paciente</summary>
         <table><tr><th></th><th class="n">Quadril</th><th class="n">Não-quadril</th><th class="n">Morte</th></tr>
         <tr><td>Razão de taxas em relação à média do mesmo sexo e idade</td><td class="n" id="rQ"></td><td class="n" id="rN"></td><td class="n" id="rD"></td></tr></table>

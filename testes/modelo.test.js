@@ -138,6 +138,26 @@ test('aviso de efeito competitivo: em toda idade, sexo e fator, aparece se e só
   assert.match(modelo.avisos(Object.assign({}, NAO, { sexo: 'M', idade: 90, quedas: 2 })).join(), /as quedas/);
 });
 
+test('versão conservadora: preserva a calibração populacional (Teorema 1) e aproxima o risco da média; encolhimento 1 não altera nada', () => {
+  const rng = motor.criarRng(21), N = 100000;
+  for (const sexo of ['M', 'H']) for (const comDMO of [false, true]) {
+    const s = { Q: 0, N: 0, D: 0 };
+    for (let i = 0; i < N; i++) { const e = modelo.taxas(populacao.pessoa(sexo, 70, rng, { comDMO }), { encolhimento: 0.8 }, null).em(70); for (const k of ['Q', 'N', 'D']) s[k] += e.R[k]; }
+    for (const k of ['Q', 'N', 'D']) assert.ok(Math.abs(s[k] / N - 1) < 0.04, `${sexo} ${comDMO} ${k}: ${s[k] / N}`);
+    const ref = Object.assign({ sexo, idade: 70 }, NAO, comDMO ? { tScoreColo: -3 } : {}), alto = Object.assign({}, ref, { fraturaPrevia: true, parental: true, quedas: 2 }), a = p(alto), c = modelo.conservador(alto);
+    assert.ok(c.maior < a.maior && c.quadril < a.quadril && c.maior > p({ sexo, idade: 70 }).maior);
+    assert.ok(Math.abs(p(alto, { encolhimento: 1 }).maior - a.maior) < 1e-15);
+  }
+  assert.throws(() => p({ sexo: 'M', idade: 70 }, { encolhimento: 0 }));
+});
+
+test('aviso de fatores somados: a partir de três; intervalo de incerteza inclui a mortalidade', () => {
+  const dois = Object.assign({ sexo: 'M', idade: 70 }, NAO, { fraturaPrevia: true, quedas: 1 }), tres = Object.assign({}, dois, { parental: true });
+  assert.ok(!/fatores de risco somados/.test(modelo.avisos(dois).join())); assert.match(modelo.avisos(tres).join(), /3 fatores de risco somados/);
+  const so = nome => { const z = n => n === nome ? 1 : 0; return modelo.probabilidades(Object.assign({ sexo: 'M', idade: 80 }, NAO, { diabetes: 'sim' }), {}, z).maior; };
+  assert.ok(so('morte_diabetes') < so('nenhum') * 0.99);
+});
+
 test('diabetes: a razão de morte cai com a idade, é menor no diagnóstico recente, e a tela avisa quando a probabilidade cai', () => {
   const F = modelo.criarFatores('M', false, null).F.diabetes, D = (v, a) => F.nivel(v, a).D;
   assert.ok(D('sim', 50) > D('sim', 68) && D('sim', 68) > D('sim', 80) && D('sim', 80) >= D('sim', 90) && D('sim', 90) >= 1);

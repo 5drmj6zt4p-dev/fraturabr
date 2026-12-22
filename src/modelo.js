@@ -160,6 +160,15 @@
     var base = opcoes.base || basePadrao(sexo, opcoes.fonte);
     var temT = typeof pac.tScoreColo === 'number' && isFinite(pac.tScoreColo);
     var ctx = criarFatores(sexo, temT, z), F = ctx.F;
+    var s = opcoes.encolhimento === undefined ? 1 : opcoes.encolhimento, iM = P.incertezaMorte;
+    if (!(s > 0 && s <= 1)) throw new Error('encolhimento deve estar entre 0 (exclusive) e 1');
+    // nível do fator com os efeitos de fratura elevados a s (1 = publicados) e, na simulação, a mortalidade perturbada
+    function nivel(n, v, a) {
+      var e = F[n].nivel(v, a); if (!e) return NEUTRO;
+      if (s === 1 && !z) return e;
+      var D = !z ? e.D : n === 'imc' ? Math.pow(e.D, 1 + iM.imc * z('morte_imc')) : e.D * Math.exp((iM[n] || iM.padrao) * z('morte_' + n));
+      return { Q: Math.pow(e.Q, s), N: Math.pow(e.N, s), D: D, dT: e.dT };
+    }
     var valores = {};
     NOMES.forEach(function (n) { valores[n] = valorDoPaciente(n, pac); });
     var T = temT ? Math.max(-5, Math.min(3, pac.tScoreColo)) : null;
@@ -192,25 +201,25 @@
       var g = null, R = { Q: 1, N: 1, D: 1 };
       if (temT) {
         var d = P.dmo;
-        g = { Q: Math.log(ctx.pert('dmoQ', logInterp(d.idades, d.Q[sexo], a), d.epQ)), N: Math.log(ctx.pert('dmoN', d.N[sexo], d.epN)), D: Math.log(d.D) };
+        g = { Q: s * Math.log(ctx.pert('dmoQ', logInterp(d.idades, d.Q[sexo], a), d.epQ)), N: s * Math.log(ctx.pert('dmoN', d.N[sexo], d.epN)), D: Math.log(ctx.pert('morte_dmo', d.D, iM.dmo)) };
       }
       for (var j = 0; j < NOMES.length; j++) {
-        var nome = NOMES[j], f = F[nome], pop = pops[nome], v = valores[nome], E = { Q: 0, N: 0, D: 0 };
+        var nome = NOMES[j], pop = pops[nome], v = valores[nome], E = { Q: 0, N: 0, D: 0 };
         // ausente que não se associa à DMO (ou sem T-score): a média de m sobre a população é E, e m/E = 1
         if (v === undefined && ausentes.indexOf(nome) < 0) continue;
         for (var i = 0; i < pop.length; i++) {
-          var nv = f.nivel(pop[i][0], a) || NEUTRO, p = pop[i][1];
+          var nv = nivel(nome, pop[i][0], a), p = pop[i][1];
           if (temT) { E.Q += p * nv.Q * Math.exp(-g.Q * nv.dT); E.N += p * nv.N * Math.exp(-g.N * nv.dT); E.D += p * nv.D * Math.exp(-g.D * nv.dT); }
           else { E.Q += p * nv.Q; E.N += p * nv.N; E.D += p * nv.D; }
         }
-        var m = v === undefined ? NEUTRO : f.nivel(v, a) || NEUTRO; // m dos ausentes entra na soma condicional abaixo
+        var m = v === undefined ? NEUTRO : nivel(nome, v, a); // m dos ausentes entra na soma condicional abaixo
         R.Q *= m.Q / E.Q; R.N *= m.N / E.N; R.D *= m.D / E.D;
       }
       if (temT) {
         // A posição da pessoa em relação aos pares é mantida ao longo do horizonte: supõe-se que a DMO
         // individual acompanhe a perda média da população com a idade.
         if (ausentes.length) {
-          var niveis = ausentes.map(function (n) { var t = {}; pops[n].forEach(function (e) { t[e[0]] = F[n].nivel(e[0], a) || NEUTRO; }); return t; }), M = { Q: 0, N: 0, D: 0 };
+          var niveis = ausentes.map(function (n) { var t = {}; pops[n].forEach(function (e) { t[e[0]] = nivel(n, e[0], a); }); return t; }), M = { Q: 0, N: 0, D: 0 };
           combos.forEach(function (c) {
             var q = c.p, n = c.p, dd = c.p;
             for (var u = 0; u < c.v.length; u++) { var w = niveis[u][c.v[u]]; q *= w.Q; n *= w.N; dd *= w.D; }
@@ -224,7 +233,7 @@
       // discordância coluna-colo (razão de taxas; não entra no normalizador)
       if (temT && typeof pac.tScoreColuna === 'number' && isFinite(pac.tScoreColuna)) {
         var dif = Math.max(-3, Math.min(3, T - pac.tScoreColuna));
-        R.N *= Math.pow(ctx.pert('coluna', P.colunaLombar.N, P.colunaLombar.ep), dif);
+        R.N *= Math.pow(ctx.pert('coluna', P.colunaLombar.N, P.colunaLombar.ep), dif * s);
       }
       // As razões de mortalidade vêm de fontes distintas e não foram estimadas em conjunto:
       // teto para o produto, evitando extrapolação em perfis com muitos fatores (decisão deste modelo).
@@ -271,7 +280,9 @@
     var t = taxas(pac, opcoes, z), h = (opcoes && opcoes.horizonte) || 10, passo = (opcoes && opcoes.passo) || 0.25;
     var q = motor.probabilidade(function (a) { return t.em(a).Q; }, function (a) { return t.em(a).D; }, pac.idade, h, passo);
     var m = motor.probabilidade(function (a) { var e = t.em(a); return e.Q + e.N; }, function (a) { return t.em(a).D; }, pac.idade, h, passo);
-    var ref = refinamentos(pac, z), pq = Math.min(TETO_PROB, q.pFratura * ref.quadril);
+    var ref = refinamentos(pac, z), s = opcoes && opcoes.encolhimento;
+    if (s !== undefined && s !== null) ref = { quadril: Math.pow(ref.quadril, s), maior: Math.pow(ref.maior, s) };
+    var pq = Math.min(TETO_PROB, q.pFratura * ref.quadril);
     return { quadril: pq, maior: Math.max(pq, Math.min(TETO_PROB, m.pFratura * ref.maior)), refinamentos: ref, morte: 1 - motor.probabilidade(function () { return 0; }, function (a) { return t.em(a).D; }, pac.idade, h, passo).pLivre, razoesNaIdade: t.em(pac.idade + passo / 2).R, comDMO: t.comDMO };
   }
 
@@ -298,6 +309,9 @@
     return erros;
   }
 
+  /** Versão conservadora: mesmos dados e taxas de base, efeitos de fratura 20% menores em escala log. */
+  function conservador(pac, opcoes) { return probabilidades(pac, Object.assign({}, opcoes, { encolhimento: P.encolhimentoConservador }), null); }
+
   /** Fatores informados que não reduzem as taxas de fratura, mas com os quais a probabilidade em 10 anos cai, por
    *  aumento da mortalidade. Vale para qualquer fator: compara com a ausência dele (IMC: com 22 kg/m²; quedas: também
    *  com cada número menor de quedas). */
@@ -319,10 +333,21 @@
   }
 
   /** Situações válidas em que o usuário precisa saber como o cálculo foi feito. */
+  /** Fatores que elevam o risco de fratura presentes no perfil (contagem usada só no aviso de efeitos somados). */
+  function contarFatores(pac) {
+    return [pac.fraturaPrevia, pac.parental, pac.tabagismo, pac.alcool, pac.artriteReumatoide, pac.glicocorticoide && pac.glicocorticoide !== 'nao',
+            pac.diabetes && pac.diabetes !== 'nao', pac.quedas > 0, pac.imc < 20, pac.tScoreColo <= -2.5].filter(Boolean).length;
+  }
+
   function avisos(pac, opcoes) {
     var L = [], fp = pac.fraturaPrevia, fonte = (opcoes && opcoes.fonte) || 'consenso';
     var caem = efeitoCompetitivo(pac, opcoes);
     if (caem.length) L.push('Neste perfil, a probabilidade em 10 anos aparece menor com ' + caem.map(function (c) { return c.texto; }).join(' e ') + ' porque a mortalidade também aumenta, embora a taxa de fratura não diminua. Isso não significa proteção.');
+    var nf = contarFatores(pac);
+    if (nf >= 3 && !(opcoes && opcoes.encolhimento)) {
+      var c = conservador(pac, opcoes), a1 = probabilidades(pac, opcoes, null), pc = function (x) { return (100 * x).toFixed(1).replace('.', ',') + '%'; };
+      if (c.maior < a1.maior) L.push(nf + ' fatores de risco somados: o modelo multiplica os efeitos e pode exagerar o risco. Se os efeitos no Brasil forem 20% menores que os publicados, a fratura maior seria ' + pc(c.maior) + ' em vez de ' + pc(a1.maior) + ', e a de quadril ' + pc(c.quadril) + ' em vez de ' + pc(a1.quadril) + '.');
+    }
     if (typeof pac.tScoreColuna === 'number' && typeof pac.tScoreColo !== 'number') L.push('O T-score da coluna lombar foi ignorado: ele só ajusta o cálculo quando o do colo femoral também é informado.');
     if (fp && fp.recente && pac.idade >= 75) L.push('Fratura recente em idade avançada: o risco de nova fratura nos próximos 2 anos é alto. A probabilidade em 10 anos pode subir pouco ou nada, porque a mortalidade após a fratura também aumenta; não a interprete como risco imediato baixo.');
     if (pac.sexo === 'H' && pac.idade < (fonte === 'bravos' ? 50 : 55)) L.push('Homem com menos de ' + (fonte === 'bravos' ? 50 : 55) + ' anos: a incidência hospitalar do SIH/SUS, que dá forma à curva nessas idades, inclui trauma de alta energia, e o risco pode estar superestimado.');
@@ -335,7 +360,7 @@
    *                        parental, tabagismo, glicocorticoide: 'nao'|'baixa'|'media'|'alta', alcool,
    *                        artriteReumatoide, diabetes: 'nao'|'sim'|'menos5'|'de5a10'|'mais10',
    *                        quedas: 0..3, tScoreColo, tScoreColuna }   (campo ausente = não informado)
-   * @param {object} [opcoes] { fonte:'consenso'|'sih'|'bravos', horizonte, simulacoes, semente, base }
+   * @param {object} [opcoes] { fonte:'consenso'|'sih'|'bravos', horizonte, simulacoes, semente, base, encolhimento (0 a 1; padrão 1) }
    */
   function calcular(pac, opcoes) {
     opcoes = opcoes || {};
@@ -353,7 +378,7 @@
       var rng = motor.criarRng(opcoes.semente || 20261219), aq = [], am = [];
       for (var i = 0; i < n; i++) {
         var zs = {}, z = function (nome) { if (!(nome in zs)) zs[nome] = rng.normal(); return zs[nome]; };
-        var p = probabilidades(pac, { fonte: opcoes.fonte, base: opcoes.base, horizonte: opcoes.horizonte, passo: 0.5 }, z);
+        var p = probabilidades(pac, { fonte: opcoes.fonte, base: opcoes.base, horizonte: opcoes.horizonte, encolhimento: opcoes.encolhimento, passo: 0.5 }, z);
         aq.push(p.quadril); am.push(p.maior);
       }
       res.intervalo = { quadril: [motor.quantil(aq, 0.025), motor.quantil(aq, 0.975)], maior: [motor.quantil(am, 0.025), motor.quantil(am, 0.975)] };
@@ -371,8 +396,8 @@
     return { avaliacaoInferior: a.maior, intervencao: b.maior, avaliacaoSuperior: 1.2 * b.maior, intervencaoQuadril: b.quadril };
   }
 
-  var api = { calcular: calcular, probabilidades: probabilidades, taxas: taxas, limiares: limiares, validar: validar, avisos: avisos, efeitoCompetitivo: efeitoCompetitivo, distribuicaoT: distribuicaoT, basePadrao: basePadrao,
-              criarFatores: criarFatores, NOMES: NOMES, IDADE_MIN: IDADE_MIN, IDADE_MAX: IDADE_MAX, versao: '0.2.0' };
+  var api = { calcular: calcular, probabilidades: probabilidades, taxas: taxas, limiares: limiares, validar: validar, avisos: avisos, efeitoCompetitivo: efeitoCompetitivo, conservador: conservador, contarFatores: contarFatores, distribuicaoT: distribuicaoT, basePadrao: basePadrao,
+              criarFatores: criarFatores, NOMES: NOMES, IDADE_MIN: IDADE_MIN, IDADE_MAX: IDADE_MAX, versao: '0.3.0' };
   root.FBR = root.FBR || {};
   root.FBR.modelo = api;
   if (node) module.exports = api;

@@ -90,7 +90,7 @@ SPAH: pessoas-ano por faixa etária publicadas em Domiciano et al., Osteoporos I
 
 População de 60000 pessoas por cenário, 50 a 89 anos, com a estrutura etária do Brasil (IBGE 2025) e as prevalências de fatores de risco descritas em `src/dados/parametros.js`. Em cada cenário define-se uma "verdade" (taxas individuais de fratura e morte), calcula-se a probabilidade verdadeira em 10 anos de cada pessoa e sorteia-se o desfecho. **A verdade de cada cenário é sempre recalibrada para reproduzir a incidência brasileira da fonte indicada, por sexo e faixa etária.** O cenário 1 usa as premissas do próprio FraturaBR — é circular por construção e mede o teto; os demais violam essas premissas de propósito.
 
-Calculadoras: **FraturaBR** com e sem DMO (base consenso); **emulador tipo FRAX** = o motor do FraturaBR restrito às perguntas do FRAX e à base BRAVOS, como o FRAX 2023 (não é o FRAX, cujo algoritmo é fechado; representa "a mesma informação que o FRAX usa"); **Garvan** com DMO ("qualquer fratura" comparada à fratura maior, o que o desfavorece na calibração); **QFracture-2012**; e **só idade e sexo**.
+Calculadoras: **FraturaBR** com e sem DMO (base consenso); **conservador** = o mesmo, com os efeitos de fratura 20% menores em escala log; **emulador tipo FRAX** = o motor do FraturaBR restrito às perguntas do FRAX e à base BRAVOS, como o FRAX 2023 (não é o FRAX, cujo algoritmo é fechado; representa "a mesma informação que o FRAX usa"); **Garvan** com DMO ("qualquer fratura" comparada à fratura maior, o que o desfavorece na calibração); **QFracture-2012**; e **só idade e sexo**.
 
 Métricas: P/O = soma das probabilidades previstas ÷ soma das verdadeiras (1,00 é o ideal); AUC global; AUC dentro de estratos de sexo e faixa de 5 anos (discriminação além da idade); Brier escalado (1 − Brier/Brier do modelo nulo; maior é melhor); erro absoluto médio da probabilidade individual, em pontos percentuais; benefício líquido por mil pessoas no limiar de 3% (quadril) e 10% (fratura maior).
 
@@ -103,6 +103,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,22% (731 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 1,00 | 0,835 | 0,764 | 0,034 | 0,03 | 3,15 |
+| FraturaBR conservador com DMO | 1,02 | 0,833 | 0,763 | 0,033 | 0,19 | 3,16 |
 | FraturaBR sem DMO | 1,04 | 0,786 | 0,665 | 0,018 | 0,74 | 1,62 |
 | Emulador tipo FRAX com DMO | 0,87 | 0,824 | 0,746 | 0,030 | 0,31 | 2,83 |
 | Emulador tipo FRAX sem DMO | 0,89 | 0,773 | 0,633 | 0,016 | 0,74 | 1,54 |
@@ -116,6 +117,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,22% (731 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 1,00 | 0,732 | 0,676 | 0,034 | 0,04 | 2,53 |
+| FraturaBR conservador com DMO | 1,02 | 0,730 | 0,675 | 0,032 | 0,35 | 2,12 |
 | FraturaBR sem DMO | 1,02 | 0,692 | 0,614 | 0,018 | 1,35 | 0,51 |
 | Emulador tipo FRAX com DMO | 0,88 | 0,721 | 0,659 | 0,030 | 0,63 | 2,06 |
 | Emulador tipo FRAX sem DMO | 0,89 | 0,678 | 0,587 | 0,015 | 1,40 | 0,48 |
@@ -133,6 +135,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,03% (604 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 1,17 | 0,834 | 0,750 | 0,027 | 0,17 | 2,13 |
+| FraturaBR conservador com DMO | 1,20 | 0,833 | 0,750 | 0,027 | 0,26 | 2,06 |
 | FraturaBR sem DMO | 1,21 | 0,783 | 0,635 | 0,013 | 0,71 | 1,16 |
 | Emulador tipo FRAX com DMO | 1,02 | 0,829 | 0,741 | 0,026 | 0,28 | 1,86 |
 | Emulador tipo FRAX sem DMO | 1,04 | 0,778 | 0,621 | 0,013 | 0,68 | 1,03 |
@@ -146,6 +149,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,03% (604 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 1,15 | 0,713 | 0,658 | 0,023 | 0,45 | 0,91 |
+| FraturaBR conservador com DMO | 1,17 | 0,711 | 0,658 | 0,023 | 0,57 | 1,03 |
 | FraturaBR sem DMO | 1,17 | 0,671 | 0,585 | 0,010 | 1,34 | -0,45 |
 | Emulador tipo FRAX com DMO | 1,01 | 0,707 | 0,648 | 0,022 | 0,55 | 0,84 |
 | Emulador tipo FRAX sem DMO | 1,02 | 0,665 | 0,569 | 0,010 | 1,27 | -0,00 |
@@ -163,6 +167,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,42% (875 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 0,85 | 0,844 | 0,754 | 0,045 | 0,21 | 4,86 |
+| FraturaBR conservador com DMO | 0,87 | 0,844 | 0,754 | 0,042 | 0,26 | 4,63 |
 | FraturaBR sem DMO | 0,88 | 0,795 | 0,643 | 0,023 | 0,82 | 3,11 |
 | Emulador tipo FRAX com DMO | 0,74 | 0,835 | 0,743 | 0,036 | 0,44 | 4,08 |
 | Emulador tipo FRAX sem DMO | 0,76 | 0,782 | 0,616 | 0,018 | 0,85 | 2,26 |
@@ -176,6 +181,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,42% (875 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 0,86 | 0,735 | 0,670 | 0,040 | 0,55 | 3,68 |
+| FraturaBR conservador com DMO | 0,87 | 0,734 | 0,670 | 0,038 | 0,57 | 3,46 |
 | FraturaBR sem DMO | 0,88 | 0,695 | 0,605 | 0,023 | 1,49 | 1,68 |
 | Emulador tipo FRAX com DMO | 0,76 | 0,721 | 0,654 | 0,031 | 1,02 | 2,50 |
 | Emulador tipo FRAX sem DMO | 0,77 | 0,677 | 0,568 | 0,016 | 1,66 | 0,54 |
@@ -193,6 +199,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,27% (752 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 1,02 | 0,796 | 0,688 | 0,008 | 0,64 | 2,28 |
+| FraturaBR conservador com DMO | 1,01 | 0,799 | 0,688 | 0,018 | 0,53 | 2,33 |
 | FraturaBR sem DMO | 1,06 | 0,774 | 0,627 | 0,013 | 0,74 | 1,98 |
 | Emulador tipo FRAX com DMO | 0,84 | 0,789 | 0,674 | 0,014 | 0,59 | 1,83 |
 | Emulador tipo FRAX sem DMO | 0,87 | 0,771 | 0,614 | 0,015 | 0,68 | 1,74 |
@@ -206,6 +213,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,27% (752 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 1,01 | 0,689 | 0,611 | 0,013 | 1,52 | 0,37 |
+| FraturaBR conservador com DMO | 1,01 | 0,692 | 0,611 | 0,019 | 1,39 | 0,61 |
 | FraturaBR sem DMO | 1,04 | 0,672 | 0,574 | 0,011 | 1,69 | -0,27 |
 | Emulador tipo FRAX com DMO | 0,87 | 0,686 | 0,604 | 0,016 | 1,46 | 0,41 |
 | Emulador tipo FRAX sem DMO | 0,89 | 0,670 | 0,562 | 0,013 | 1,59 | -0,08 |
@@ -223,6 +231,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,26% (798 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 0,95 | 0,798 | 0,682 | 0,023 | 0,36 | 2,41 |
+| FraturaBR conservador com DMO | 0,97 | 0,802 | 0,682 | 0,025 | 0,26 | 2,56 |
 | FraturaBR sem DMO | 0,99 | 0,764 | 0,581 | 0,013 | 0,67 | 1,76 |
 | Emulador tipo FRAX com DMO | 0,83 | 0,801 | 0,684 | 0,026 | 0,25 | 2,40 |
 | Emulador tipo FRAX sem DMO | 0,85 | 0,772 | 0,598 | 0,015 | 0,59 | 1,54 |
@@ -236,6 +245,7 @@ Incidência cumulativa verdadeira em 10 anos: quadril 1,26% (798 eventos); fratu
 | Calculadora | P/O | AUC | AUC no estrato | Brier escalado | Erro abs. médio (p.p.) | Benefício líquido por mil |
 |---|---|---|---|---|---|---|
 | FraturaBR com DMO | 0,98 | 0,705 | 0,628 | 0,022 | 0,69 | 0,87 |
+| FraturaBR conservador com DMO | 0,99 | 0,708 | 0,628 | 0,024 | 0,50 | 1,22 |
 | FraturaBR sem DMO | 1,00 | 0,669 | 0,556 | 0,014 | 1,26 | -0,02 |
 | Emulador tipo FRAX com DMO | 0,86 | 0,707 | 0,630 | 0,023 | 0,56 | 1,23 |
 | Emulador tipo FRAX sem DMO | 0,87 | 0,672 | 0,558 | 0,014 | 1,11 | 0,00 |

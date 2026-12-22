@@ -42,6 +42,17 @@ Os valores do FRAX já existem nas planilhas dos dois grupos (foram publicados e
 - Verificar a necessidade de aprovação por Comitê de Ética em Pesquisa (uso secundário de dados) e de termo de compartilhamento compatível com a LGPD.
 - A alternativa "os autores rodam o programa" dispensa a transferência de dados: `node validacao/validar_coorte.js planilha.csv 3` gera só o relatório agregado.
 
+## Plano de análise, definido antes de receber os dados
+
+Vale a versão do repositório publicada antes do recebimento da planilha (0.3.0 ou posterior, identificada pelo commit). O modelo não será alterado com base nos dados e depois apresentado como validado neles.
+
+- **Análise principal:** fratura maior; modelo principal, com DMO quando disponível, base consenso; razão observado/esperado (Aalen–Johansen) e IC95%.
+- **Secundárias:** inclinação de calibração (1 = ideal; abaixo de 1 = efeitos exagerados), AUC e Brier; fratura de quadril; comparação com o FRAX; bases BRAVOS e SIH; e **versão conservadora**, com os efeitos de fratura 20% menores (`docs/METODOS.md`, seção 4.4).
+- **Horizonte:** 3 anos.
+- **Publicação:** todos os resultados acima, favoráveis ou não. A escolha futura entre a versão principal e a conservadora exigirá confirmação em outra coorte.
+
+Com cerca de 40 eventos, a inclinação terá intervalo largo e provavelmente não bastará, sozinha, para escolher entre as duas versões.
+
 ## O que esperar do resultado
 
 Santa Maria tem cerca de 9 fraturas de quadril e 41 fraturas maiores; o SPAH, 9 de quadril e cerca de 100 fraturas osteoporóticas (a maioria vertebrais radiográficas). Com esses números é possível medir a calibração da fratura maior com precisão razoável, mas **não** distinguir as calculadoras quanto ao quadril nem detectar diferenças de AUC menores que cerca de 0,08. Uma resposta conclusiva exigiria ligar registros de densitometria ao SIH e ao SIM, com milhares de eventos.
